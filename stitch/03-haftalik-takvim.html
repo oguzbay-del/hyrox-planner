@@ -1,0 +1,537 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haftalık Antrenman Takvimi — Schiphol Wayfinding Edition</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e4d736ef37346fec===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'signal-yellow': '#FFD100',
+        'on-signal-yellow': '#1F1B10',
+        'wayfinding-green': '#0E7A45',
+        'on-wayfinding-green': '#FFFFFF',
+        'wayfinding-amber': '#A15C07',
+        'on-wayfinding-amber': '#FFFFFF',
+        'light-primary': '#725C00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFD100',
+        'light-on-primary-container': '#231B00',
+        'light-secondary': '#6F5D1C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FBE192',
+        'light-on-secondary-container': '#3C2F00',
+        'light-tertiary': '#006972',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCF9FF',
+        'light-on-tertiary-container': '#00363C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F5F0',
+        'light-on-background': '#1F1B10',
+        'light-surface': '#FFFDF9',
+        'light-surface-dim': '#E8E2D5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F4EC',
+        'light-surface-container': '#F2ECE0',
+        'light-surface-container-high': '#EBE3D3',
+        'light-surface-container-highest': '#E3DAC7',
+        'light-on-surface': '#1F1B10',
+        'light-surface-variant': '#EDE2C6',
+        'light-on-surface-variant': '#4D4632',
+        'light-outline': '#7F765F',
+        'light-outline-variant': '#D1C6AB',
+        'light-inverse-surface': '#1E1C18',
+        'light-inverse-on-surface': '#F9F0DD',
+        'light-inverse-primary': '#FFD100',
+        'dark-primary': '#FFD100',
+        'dark-on-primary': '#231B00',
+        'dark-primary-container': '#564500',
+        'dark-on-primary-container': '#FFE07F',
+        'dark-secondary': '#DDC579',
+        'dark-on-secondary': '#3C2F00',
+        'dark-secondary-container': '#584705',
+        'dark-on-secondary-container': '#FBE192',
+        'dark-tertiary': '#8DF2FF',
+        'dark-on-tertiary': '#00363C',
+        'dark-tertiary-container': '#004F56',
+        'dark-on-tertiary-container': '#CCF9FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14120E',
+        'dark-on-background': '#EBE2CF',
+        'dark-surface': '#181611',
+        'dark-surface-dim': '#12100C',
+        'dark-surface-bright': '#2E2A22',
+        'dark-surface-container-lowest': '#100E0A',
+        'dark-surface-container-low': '#1E1C16',
+        'dark-surface-container': '#24211A',
+        'dark-surface-container-high': '#2E2A22',
+        'dark-surface-container-highest': '#39342B',
+        'dark-on-surface': '#F5EFE0',
+        'dark-surface-variant': '#4D4632',
+        'dark-on-surface-variant': '#D1C6AB',
+        'dark-outline': '#9A9077',
+        'dark-outline-variant': '#4D4632',
+        'dark-inverse-surface': '#EBE2CF',
+        'dark-inverse-on-surface': '#1F1B10',
+        'dark-inverse-primary': '#725C00',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Albert Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700;800&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Wayfinding Top Header -->
+    <header class="bg-light-inverse-surface text-light-inverse-on-surface border-b border-light-outline sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-sm flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="px-gutter-sm py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-headline text-title-md tracking-tight">
+              <span data-design-text-token="title-md">AMS • HYROX</span>
+            </div>
+            <div>
+              <h1 class="font-headline text-headline-md text-light-inverse-on-surface" data-design-text-token="headline-md">
+                Haftalık Antrenman Takvimi
+              </h1>
+              <p class="font-body text-body-sm text-light-outline-variant" data-design-text-token="body-sm">
+                Schiphol Wayfinding Edition • Günlük Seans Takibi &amp; Hazır Program Şablonları
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <div class="px-gutter-md py-gutter-xs rounded bg-dark-surface-container border border-dark-outline-variant flex items-center gap-gutter-sm">
+              <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">SPORCU:</span>
+              <span id="hdr-athlete" class="font-mono text-mono-sm text-signal-yellow" data-design-text-token="mono-sm">ATHLETE</span>
+              <span class="text-dark-outline">|</span>
+              <span id="hdr-division" class="font-mono text-mono-sm text-dark-on-surface" data-design-text-token="mono-sm">Men Open</span>
+            </div>
+            <a href="../google-login/GirisEkrani.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_circle</span>
+              <span>Hesap</span>
+            </a>
+          </div>
+        </div>
+        <nav aria-label="Ana Uygulama Menüsü" class="flex flex-wrap items-center gap-gutter-xs bg-dark-surface-container-lowest p-gutter-xs rounded-md border border-dark-outline-variant">
+          <a href="../hyrox-planner/HyroxPlanner.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-inverse-on-surface hover:bg-dark-surface-container-high">Planlayıcı</a>
+          <a href="../weekly-calendar/HaftalikTakvim.html" aria-current="page" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm bg-signal-yellow text-on-signal-yellow">Takvim</a>
+          <a href="../workout-timer/EgzersizZamanlayici.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-inverse-on-surface hover:bg-dark-surface-container-high">Zamanlayıcı</a>
+          <a href="../race-simulation/YarisSimulasyonu.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-inverse-on-surface hover:bg-dark-surface-container-high">Yarış Sim.</a>
+          <a href="../analytics-progress/PerformansAnalitigi.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-inverse-on-surface hover:bg-dark-surface-container-high">Analitik</a>
+          <a href="../athlete-profile/SporcuProfili.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-inverse-on-surface hover:bg-dark-surface-container-high">Profil &amp; PR</a>
+          <a href="../coach-dashboard/AntrenorPaneli.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-inverse-on-surface hover:bg-dark-surface-container-high">Antrenör</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Program Template Selector & Week Navigator -->
+      <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Aktif Program Şablonu</span>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" data-plan="SCHIPHOL" class="plan-btn px-gutter-md py-gutter-sm rounded bg-signal-yellow text-on-signal-yellow font-label text-label-lg transition-colors duration-state-change">
+                Schiphol Dinamik Plan (12 Hafta)
+              </button>
+              <button type="button" data-plan="GORUCK" class="plan-btn px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+                HYROX × GORUCK Hazır Plan (8 Hafta)
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-md">
+            <div class="flex flex-col items-end gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Haftalık İlerleme</span>
+              <span id="week-completion-text" class="font-mono text-mono-md text-wayfinding-green tabular-nums" data-design-text-token="mono-md">0 / 4 Tamamlandı</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs bg-light-surface-container p-gutter-xs rounded border border-light-outline-variant">
+              <button id="btn-prev-week" type="button" aria-label="Önceki Hafta" class="w-9 h-9 rounded flex items-center justify-center bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-signal-yellow hover:text-on-signal-yellow transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+              </button>
+              <div class="px-gutter-md text-center">
+                <span id="current-week-label" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">Hafta 1 / 12</span>
+              </div>
+              <button id="btn-next-week" type="button" aria-label="Sonraki Hafta" class="w-9 h-9 rounded flex items-center justify-center bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-signal-yellow hover:text-on-signal-yellow transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Week Metadata Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span id="week-phase-badge" class="px-gutter-md py-gutter-xs rounded-full bg-wayfinding-green text-on-wayfinding-green font-label text-label-sm" data-design-text-token="label-sm">BASE FAZI • 75% HACİM</span>
+            <span id="week-date-range" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">14 Ara 2026 – 20 Ara 2026</span>
+          </div>
+          <p id="plan-source-note" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Kişisel seviye ve kategori çarpanınıza göre ölçeklenir.
+          </p>
+        </div>
+      </section>
+
+      <!-- 7-Day Calendar Grid -->
+      <section aria-label="Haftalık Günler">
+        <div id="calendar-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-gutter-md items-stretch"></div>
+      </section>
+
+      <!-- Selected Day Detail Inspector -->
+      <section class="rounded-md bg-light-inverse-surface text-light-inverse-on-surface border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-sm border-b border-dark-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="detail-day-badge" class="px-gutter-sm py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-label text-label-sm" data-design-text-token="label-sm">PAZARTESİ</span>
+            <h2 id="detail-session-title" class="font-headline text-headline-md text-light-inverse-on-surface" data-design-text-token="headline-md">
+              KOŞU (Zone 2) — Aerobik Temel
+            </h2>
+          </div>
+          <span id="detail-duration-tag" class="font-mono text-mono-sm text-signal-yellow" data-design-text-token="mono-sm">~45 DK • ZONE 2</span>
+        </div>
+        <div id="detail-blocks" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch"></div>
+      </section>
+
+      <!-- Coach-Assigned Extra (Ders Dışı) Drill Logger -->
+      <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-label text-label-sm">ANTRENÖR ÖDEVİ</span>
+            <h2 class="font-headline text-headline-md text-light-on-surface">Ders Dışı Egzersiz Kaydı</h2>
+          </div>
+          <span class="font-mono text-mono-sm text-wayfinding-green">Tek Linkle Senkronize</span>
+        </div>
+        <p id="extra-drill-title" class="font-title text-title-md text-light-on-surface">Ders Dışı: 4×25m Sled Pull + 20 dk Zone 2</p>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-gutter-md items-end">
+          <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Gerçekleşen Ağırlık / Süre</span>
+            <input id="extra-log-input" type="text" placeholder="Örn: 78 kg • 22 dk Zone 2 tamamlandı" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-sm font-body text-body-sm focus:border-light-primary focus:ring-2 focus:ring-signal-yellow focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">RPE (1–10)</span>
+            <input id="extra-log-rpe" type="number" min="1" max="10" value="7" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-sm font-mono text-mono-sm tabular-nums focus:border-light-primary focus:ring-2 focus:ring-signal-yellow focus:outline-none">
+          </label>
+          <button id="btn-save-extra" type="button" class="px-gutter-md py-gutter-sm rounded bg-wayfinding-green text-on-wayfinding-green font-label text-label-lg hover:opacity-90">
+            Sonucu Kaydet
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      let plannerState = {
+        athleteName: 'Athlete',
+        level: 'Beginner',
+        division: 'Men Open',
+        totalWeeks: 12,
+        weeklyDays: 4,
+        startDate: '2026-12-14',
+        thresholdPace: 5.0
+      };
+      try {
+        const saved = localStorage.getItem('hyrox_schiphol_state_v1');
+        if (saved) plannerState = Object.assign({}, plannerState, JSON.parse(saved));
+      } catch (e) {}
+
+      document.getElementById('hdr-athlete').textContent = (plannerState.athleteName || 'ATHLETE').toUpperCase();
+      document.getElementById('hdr-division').textContent = `${plannerState.division} (${plannerState.level})`;
+
+      let calState = {
+        planType: 'SCHIPHOL',
+        currentWeek: 1,
+        selectedDayIdx: 0,
+        completed: {}
+      };
+      try {
+        const cSaved = localStorage.getItem('hyrox_calendar_v1');
+        if (cSaved) calState = Object.assign({}, calState, JSON.parse(cSaved));
+      } catch (e) {}
+
+      function saveCal() {
+        try { localStorage.setItem('hyrox_calendar_v1', JSON.stringify(calState)); } catch (e) {}
+      }
+
+      const DAYS_TR = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+      const z2 = (Number(plannerState.thresholdPace || 5) + 0.75).toFixed(2);
+      const comp = (Number(plannerState.thresholdPace || 5) + 0.25).toFixed(2);
+
+      const SCHIPHOL_PATTERNS = {
+        3: ['KOŞU (Zone 2)', 'DİNLENME', 'GÜÇ + İSTASYON', 'DİNLENME', 'DİNLENME', 'COMPROMISED', 'DİNLENME'],
+        4: ['KOŞU (Zone 2)', 'GÜÇ + İSTASYON', 'DİNLENME', 'COMPROMISED', 'GÜÇ + GRİP', 'DİNLENME', 'DİNLENME'],
+        5: ['KOŞU (Zone 2)', 'GÜÇ + İSTASYON', 'AKTİF RECOVERY', 'COMPROMISED', 'GÜÇ + GRİP', 'UZUN KARIŞIK', 'DİNLENME'],
+        6: ['KOŞU (Zone 2)', 'GÜÇ + İSTASYON', 'INTERVAL KOŞU', 'COMPROMISED', 'GÜÇ + GRİP', 'UZUN KARIŞIK', 'DİNLENME']
+      };
+
+      const GORUCK_WEEK = [
+        { type: 'KOŞU + RUCK', title: 'Zone 2 Koşu & Rucking', meta: '40 dk • Hafif Ruck / Tempo', blocks: ['10 dk Dinamik Isınma', '30 dk Zone 2 Koşu', '15 dk Ruck Yürüyüşü', 'Kalça & Baldır Esnetme'] },
+        { type: 'KUVVET (BARBELL)', title: 'Alt Vücut Kuvvet (Squat/RDL)', meta: '50 dk • 4x6-8 Tekrar', blocks: ['Back Squat 4x6', 'Romanian Deadlift 3x8', 'Walking Lunge 3x20m', 'Plank Hold 3x45 sn'] },
+        { type: 'AKTİF RECOVERY', title: 'Mobilite & Ergo Teknik', meta: '30 dk • Düşük Nabız', blocks: ['1000m SkiErg Teknik', '1000m Row Teknik', 'Torasik Mobilite', 'Core Aktivasyon'] },
+        { type: 'COMPROMISED', title: 'HYROX × GORUCK İstasyon', meta: '55 dk • Yarış Simülasyonu', blocks: ['3 Tur: 800m Koşu', '500m SkiErg / Row', '25m Sled Push', '30 Wall Ball'] },
+        { type: 'KUVVET (ÜST + GRİP)', title: 'Üst Vücut & Taşıma', meta: '45 dk • Bench + Carry', blocks: ['Bench Press 4x8', 'Bent-Over Row 4x8', 'Farmers Carry 4x50m', 'Dead Hang 3x30 sn'] },
+        { type: 'UZUN KOŞU', title: 'Dayanıklılık Koşusu', meta: '50-60 dk • Sabit Tempo', blocks: ['10 dk Isınma', '45 dk Aerobik Koşu', '4x100m Strides', 'Soğuma'] },
+        { type: 'DİNLENME', title: 'Tam Dinlenme', meta: 'Rejenerasyon', blocks: ['Uyku & Hidrasyon', 'Hafif Yürüyüş (Opsiyonel)', 'Foam Roller', 'Haftalık Hazırlık'] }
+      ];
+
+      function fmtDate(baseStr, offsetDays) {
+        const d = new Date(baseStr + 'T00:00:00');
+        if (isNaN(d.getTime())) return '—';
+        d.setDate(d.getDate() + offsetDays);
+        const m = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+        return `${String(d.getDate()).padStart(2, '0')} ${m[d.getMonth()]}`;
+      }
+
+      function getBlocksForType(type) {
+        if (type.includes('KOŞU (Zone 2)')) return ['5-8 dk Dinamik Isınma', `36 dk Zone 2 (${z2} dk/km)`, '4x100m Strides', '5 dk Soğuma'];
+        if (type.includes('GÜÇ + İSTASYON')) return ['Goblet/Front Squat 4x8', 'RDL 3x10', 'Sled Push & Pull 4x25m', 'Wall Ball & Carry 3 set'];
+        if (type.includes('COMPROMISED')) return [`1000m Koşu (${comp} dk/km)`, 'SkiErg 500m + Sled 25m', 'Burpee Broad Jump 40m', 'Row 500m + Wall Ball 30'];
+        if (type.includes('GÜÇ + GRİP')) return ['Deadlift 4x6-8', 'Sandbag Lunge 3x40m', 'Farmers Carry + Dead Hang', 'Core Circuit 3 tur'];
+        if (type.includes('INTERVAL')) return ['10 dk Isınma', '6x400m Eşik İntervali', '90 sn Aktif Dinlenme', '5 dk Soğuma'];
+        if (type.includes('UZUN')) return ['10 dk Isınma', '45 dk Karma Koşu + Erg', 'Teknik İstasyon Geçişi', '10 dk Esnetme'];
+        if (type.includes('RECOVERY')) return ['20 dk Hafif Bisiklet/Erg', 'Kalça & Ayak Bileği Mobilite', 'Nefes Çalışması', 'Foam Roller'];
+        return ['Tam Dinlenme Günü', 'Hidrasyon & Beslenme', 'Hafif Yürüyüş', 'Ertesi Gün Hazırlığı'];
+      }
+
+      function renderCalendar() {
+        const isGoruck = calState.planType === 'GORUCK';
+        const maxWeeks = isGoruck ? 8 : (Number(plannerState.totalWeeks) || 12);
+        if (calState.currentWeek > maxWeeks) calState.currentWeek = maxWeeks;
+
+        document.querySelectorAll('.plan-btn').forEach(btn => {
+          const active = btn.dataset.plan === calState.planType;
+          btn.className = active
+            ? 'plan-btn px-gutter-md py-gutter-sm rounded bg-signal-yellow text-on-signal-yellow font-label text-label-lg transition-colors duration-state-change'
+            : 'plan-btn px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change';
+        });
+
+        document.getElementById('current-week-label').textContent = `Hafta ${calState.currentWeek} / ${maxWeeks}`;
+        document.getElementById('plan-source-note').textContent = isGoruck
+          ? 'HYROX × GORUCK 8 Haftalık PDF Şablonu (Koşu + Kuvvet + Ruck/İstasyon).'
+          : 'Schiphol Excel Modeli — Seviye ve kategori çarpanınıza göre ölçeklenir.';
+
+        const weekOffset = (calState.currentWeek - 1) * 7;
+        document.getElementById('week-date-range').textContent = `${fmtDate(plannerState.startDate, weekOffset)} – ${fmtDate(plannerState.startDate, weekOffset + 6)}`;
+
+        const phaseBadge = document.getElementById('week-phase-badge');
+        let phase = 'BASE FAZI • 75% HACİM';
+        phaseBadge.className = 'px-gutter-md py-gutter-xs rounded-full bg-wayfinding-green text-on-wayfinding-green font-label text-label-sm';
+        if (calState.currentWeek > Math.round(maxWeeks * 0.67) && calState.currentWeek < maxWeeks) {
+          phase = 'PEAK FAZI • 100% HACİM';
+          phaseBadge.className = 'px-gutter-md py-gutter-xs rounded-full bg-light-error text-light-on-error font-label text-label-sm';
+        } else if (calState.currentWeek === maxWeeks) {
+          phase = 'TAPER FAZI • 55% HACİM';
+          phaseBadge.className = 'px-gutter-md py-gutter-xs rounded-full bg-light-tertiary text-light-on-tertiary font-label text-label-sm';
+        } else if (calState.currentWeek > Math.round(maxWeeks * 0.33)) {
+          phase = 'BUILD FAZI • 90% HACİM';
+          phaseBadge.className = 'px-gutter-md py-gutter-xs rounded-full bg-wayfinding-amber text-on-wayfinding-amber font-label text-label-sm';
+        }
+        phaseBadge.textContent = phase;
+
+        const pattern = SCHIPHOL_PATTERNS[plannerState.weeklyDays || 4];
+        let doneCount = 0;
+        let workoutCount = 0;
+
+        const gridHtml = DAYS_TR.map((dayName, idx) => {
+          const item = isGoruck
+            ? GORUCK_WEEK[idx]
+            : { type: pattern[idx], title: pattern[idx], meta: pattern[idx] === 'DİNLENME' ? 'Rejenerasyon' : '~50-60 dk', blocks: getBlocksForType(pattern[idx]) };
+
+          const isRest = item.type === 'DİNLENME';
+          if (!isRest) workoutCount++;
+
+          const key = `${calState.planType}-W${calState.currentWeek}-D${idx}`;
+          const isDone = !!calState.completed[key];
+          if (isDone && !isRest) doneCount++;
+
+          const isSelected = calState.selectedDayIdx === idx;
+          const borderCls = isSelected ? 'border-light-primary ring-2 ring-signal-yellow' : 'border-light-outline-variant';
+          const badgeCls = isRest
+            ? 'bg-light-surface-container text-light-on-surface-variant'
+            : (isDone ? 'bg-wayfinding-green text-on-wayfinding-green' : 'bg-signal-yellow text-on-signal-yellow');
+
+          return `
+            <article data-day-idx="${idx}" class="day-card cursor-pointer h-full rounded-md border ${borderCls} bg-light-surface-container-lowest p-gutter-md flex flex-col justify-between gap-gutter-md transition-colors duration-state-change">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase">${dayName}</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${fmtDate(plannerState.startDate, weekOffset + idx)}</span>
+                </div>
+                <span class="inline-block self-start px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm ${badgeCls}">${item.type}</span>
+                <p class="font-title text-title-md text-light-on-surface">${item.title}</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">${item.meta}</p>
+              </div>
+              ${!isRest ? `
+                <label class="pt-gutter-sm border-t border-light-outline-variant flex items-center gap-gutter-xs cursor-pointer" onclick="event.stopPropagation()">
+                  <input type="checkbox" data-done-key="${key}" ${isDone ? 'checked' : ''} class="done-chk rounded border-light-outline-variant text-wayfinding-green focus:ring-signal-yellow">
+                  <span class="font-label text-label-sm text-light-on-surface">${isDone ? 'Tamamlandı' : 'Tamamla'}</span>
+                </label>
+              ` : '<div class="pt-gutter-sm border-t border-light-outline-variant font-body text-body-sm text-light-on-surface-variant">Dinlenme Günü</div>'}
+            </article>
+          `;
+        }).join('');
+
+        document.getElementById('calendar-grid').innerHTML = gridHtml;
+        document.getElementById('week-completion-text').textContent = `${doneCount} / ${workoutCount} Tamamlandı`;
+
+        // Render selected day inspector
+        const selIdx = calState.selectedDayIdx;
+        const selItem = isGoruck
+          ? GORUCK_WEEK[selIdx]
+          : { type: pattern[selIdx], title: pattern[selIdx], meta: pattern[selIdx] === 'DİNLENME' ? 'Rejenerasyon' : '~50-60 dk', blocks: getBlocksForType(pattern[selIdx]) };
+
+        document.getElementById('detail-day-badge').textContent = DAYS_TR[selIdx].toUpperCase();
+        document.getElementById('detail-session-title').textContent = `${selItem.type} — ${selItem.title}`;
+        document.getElementById('detail-duration-tag').textContent = selItem.meta.toUpperCase();
+        document.getElementById('detail-blocks').innerHTML = selItem.blocks.map((b, i) => `
+          <div class="h-full rounded border border-dark-outline-variant bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-signal-yellow">BLOK 0${i + 1}</span>
+            <p class="font-body text-body-md text-dark-on-surface">${b}</p>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.day-card').forEach(card => {
+          card.addEventListener('click', () => {
+            calState.selectedDayIdx = Number(card.dataset.dayIdx);
+            saveCal();
+            renderCalendar();
+          });
+        });
+
+        document.querySelectorAll('.done-chk').forEach(chk => {
+          chk.addEventListener('change', (e) => {
+            calState.completed[e.target.dataset.doneKey] = e.target.checked;
+            saveCal();
+            renderCalendar();
+          });
+        });
+      }
+
+      document.querySelectorAll('.plan-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          calState.planType = btn.dataset.plan;
+          calState.currentWeek = 1;
+          saveCal();
+          renderCalendar();
+        });
+      });
+
+      document.getElementById('btn-prev-week').addEventListener('click', () => {
+        if (calState.currentWeek > 1) {
+          calState.currentWeek--;
+          saveCal();
+          renderCalendar();
+        }
+      });
+
+      document.getElementById('btn-next-week').addEventListener('click', () => {
+        const maxWeeks = calState.planType === 'GORUCK' ? 8 : (Number(plannerState.totalWeeks) || 12);
+        if (calState.currentWeek < maxWeeks) {
+          calState.currentWeek++;
+          saveCal();
+          renderCalendar();
+        }
+      });
+
+      try {
+        const ex = JSON.parse(localStorage.getItem('hyrox_extra_assignment_v1') || 'null');
+        if (ex && ex.drill) document.getElementById('extra-drill-title').textContent = ex.drill;
+      } catch (e) {}
+
+      document.getElementById('btn-save-extra').addEventListener('click', (e) => {
+        const val = document.getElementById('extra-log-input').value || 'Tamamlandı';
+        const rpe = document.getElementById('extra-log-rpe').value || '7';
+        try {
+          localStorage.setItem('hyrox_extra_assignment_v1', JSON.stringify({
+            drill: document.getElementById('extra-drill-title').textContent,
+            loggedResult: val,
+            rpe: Number(rpe)
+          }));
+        } catch (err) {}
+        e.target.textContent = 'Antrenöre İletildi ✓';
+      });
+
+      renderCalendar();
+    })();
+  </script>
+
+
+</body></html>

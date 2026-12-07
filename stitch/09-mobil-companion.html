@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobil Salon Companion — Schiphol Hyrox Wayfinding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e4d736ef37346fec===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'signal-yellow': '#FFD100',
+        'on-signal-yellow': '#1F1B10',
+        'wayfinding-green': '#0E7A45',
+        'on-wayfinding-green': '#FFFFFF',
+        'wayfinding-amber': '#A15C07',
+        'on-wayfinding-amber': '#FFFFFF',
+        'light-primary': '#725C00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFD100',
+        'light-on-primary-container': '#231B00',
+        'light-secondary': '#6F5D1C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FBE192',
+        'light-on-secondary-container': '#3C2F00',
+        'light-tertiary': '#006972',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCF9FF',
+        'light-on-tertiary-container': '#00363C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F5F0',
+        'light-on-background': '#1F1B10',
+        'light-surface': '#FFFDF9',
+        'light-surface-dim': '#E8E2D5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F4EC',
+        'light-surface-container': '#F2ECE0',
+        'light-surface-container-high': '#EBE3D3',
+        'light-surface-container-highest': '#E3DAC7',
+        'light-on-surface': '#1F1B10',
+        'light-surface-variant': '#EDE2C6',
+        'light-on-surface-variant': '#4D4632',
+        'light-outline': '#7F765F',
+        'light-outline-variant': '#D1C6AB',
+        'light-inverse-surface': '#1E1C18',
+        'light-inverse-on-surface': '#F9F0DD',
+        'light-inverse-primary': '#FFD100',
+        'dark-primary': '#FFD100',
+        'dark-on-primary': '#231B00',
+        'dark-primary-container': '#564500',
+        'dark-on-primary-container': '#FFE07F',
+        'dark-secondary': '#DDC579',
+        'dark-on-secondary': '#3C2F00',
+        'dark-secondary-container': '#584705',
+        'dark-on-secondary-container': '#FBE192',
+        'dark-tertiary': '#8DF2FF',
+        'dark-on-tertiary': '#00363C',
+        'dark-tertiary-container': '#004F56',
+        'dark-on-tertiary-container': '#CCF9FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14120E',
+        'dark-on-background': '#EBE2CF',
+        'dark-surface': '#181611',
+        'dark-surface-dim': '#12100C',
+        'dark-surface-bright': '#2E2A22',
+        'dark-surface-container-lowest': '#100E0A',
+        'dark-surface-container-low': '#1E1C16',
+        'dark-surface-container': '#24211A',
+        'dark-surface-container-high': '#2E2A22',
+        'dark-surface-container-highest': '#39342B',
+        'dark-on-surface': '#F5EFE0',
+        'dark-surface-variant': '#4D4632',
+        'dark-on-surface-variant': '#D1C6AB',
+        'dark-outline': '#9A9077',
+        'dark-outline-variant': '#4D4632',
+        'dark-inverse-surface': '#EBE2CF',
+        'dark-inverse-on-surface': '#1F1B10',
+        'dark-inverse-primary': '#725C00',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Albert Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700;800&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Mobile Top Bar -->
+    <header class="bg-light-inverse-surface text-light-inverse-on-surface px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="px-gutter-sm py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-headline text-label-lg">AMS • HYROX</span>
+        <span class="font-headline text-title-md text-light-inverse-on-surface">Salon Modu</span>
+      </div>
+      <span class="px-gutter-sm py-gutter-xs rounded-full bg-wayfinding-amber text-on-wayfinding-amber font-label text-label-sm">BUILD</span>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Compact Departure-Board Timer -->
+      <section class="rounded-md bg-dark-background text-dark-on-background p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-signal-yellow uppercase">SEANS B • GÜÇ + İSTASYON</span>
+          <span id="mob-prog" class="font-mono text-mono-sm text-dark-on-surface-variant">1 / 4 Blok</span>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="mob-clock" class="font-mono text-display-lg-mobile text-dark-on-surface tabular-nums">00:00</span>
+          <div class="flex items-center gap-gutter-xs">
+            <button id="mob-start" type="button" class="px-gutter-md py-gutter-sm rounded bg-signal-yellow text-on-signal-yellow font-label text-label-lg">Başlat</button>
+            <button id="mob-reset" type="button" class="px-gutter-sm py-gutter-sm rounded border border-dark-outline-variant bg-dark-surface-container-high text-dark-on-surface font-label text-label-sm">Sıfırla</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tap-to-Complete Checklist -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-title-md text-light-on-surface">Bugünkü İstasyonlar</h2>
+        <div id="mob-list" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+
+      <!-- Quick RPE Finish -->
+      <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-lg text-light-on-surface">Seans Zorluğu (RPE)</span>
+          <span id="mob-rpe-val" class="font-mono text-mono-md text-wayfinding-amber font-bold">7 / 10</span>
+        </div>
+        <input id="mob-rpe" type="range" min="1" max="10" value="7" class="w-full accent-light-primary">
+        <button id="mob-finish" type="button" class="w-full py-gutter-sm rounded bg-wayfinding-green text-on-wayfinding-green font-label text-label-lg">
+          Seansı Tamamla &amp; Kaydet
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const items = [
+        { name: '1. Goblet Squat', detail: '4 set • 8-10 tekrar • 16 kg', done: false },
+        { name: '2. Sled Push (#2)', detail: '4 set • 23m • 99 kg', done: false },
+        { name: '3. Sled Pull (#3)', detail: '4 set • 23m • 67 kg', done: false },
+        { name: '4. Wall Ball (#8)', detail: '3 set • 23 tekrar • 4 kg', done: false }
+      ];
+
+      function renderList() {
+        const doneCount = items.filter(i => i.done).length;
+        document.getElementById('mob-prog').textContent = `${doneCount} / ${items.length} Blok`;
+        document.getElementById('mob-list').innerHTML = items.map((it, idx) => `
+          <button type="button" data-idx="${idx}" class="mob-item w-full text-left p-gutter-md rounded-md border ${it.done ? 'border-wayfinding-green bg-light-surface-container' : 'border-light-outline-variant bg-light-surface-container-lowest'} flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p class="font-title text-title-md ${it.done ? 'line-through text-light-on-surface-variant' : 'text-light-on-surface'}">${it.name}</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">${it.detail}</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm ${it.done ? 'bg-wayfinding-green text-on-wayfinding-green' : 'bg-signal-yellow text-on-signal-yellow'}">${it.done ? 'BİTTİ' : 'YAP'}</span>
+          </button>
+        `).join('');
+
+        document.querySelectorAll('.mob-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const i = Number(btn.dataset.idx);
+            items[i].done = !items[i].done;
+            renderList();
+          });
+        });
+      }
+
+      let sec = 0, t = null;
+      document.getElementById('mob-start').addEventListener('click', (e) => {
+        if (t) { clearInterval(t); t = null; e.target.textContent = 'Başlat'; }
+        else {
+          t = setInterval(() => {
+            sec++;
+            document.getElementById('mob-clock').textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+          }, 1000);
+          e.target.textContent = 'Duraklat';
+        }
+      });
+      document.getElementById('mob-reset').addEventListener('click', () => {
+        if (t) { clearInterval(t); t = null; }
+        sec = 0;
+        document.getElementById('mob-start').textContent = 'Başlat';
+        document.getElementById('mob-clock').textContent = '00:00';
+      });
+      document.getElementById('mob-rpe').addEventListener('input', (e) => {
+        document.getElementById('mob-rpe-val').textContent = `${e.target.value} / 10`;
+      });
+      document.getElementById('mob-finish').addEventListener('click', (e) => {
+        e.target.textContent = 'Seans Kaydedildi ✓';
+      });
+
+      renderList();
+    })();
+  </script>
+
+
+</body></html>

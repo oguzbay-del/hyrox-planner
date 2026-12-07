@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canlı Salon TV &amp; Spotify Board — Schiphol Hyrox</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e4d736ef37346fec===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'signal-yellow': '#FFD100',
+        'on-signal-yellow': '#1F1B10',
+        'wayfinding-green': '#0E7A45',
+        'on-wayfinding-green': '#FFFFFF',
+        'wayfinding-amber': '#A15C07',
+        'on-wayfinding-amber': '#FFFFFF',
+        'light-primary': '#725C00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFD100',
+        'light-on-primary-container': '#231B00',
+        'light-secondary': '#6F5D1C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FBE192',
+        'light-on-secondary-container': '#3C2F00',
+        'light-tertiary': '#006972',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCF9FF',
+        'light-on-tertiary-container': '#00363C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F5F0',
+        'light-on-background': '#1F1B10',
+        'light-surface': '#FFFDF9',
+        'light-surface-dim': '#E8E2D5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F4EC',
+        'light-surface-container': '#F2ECE0',
+        'light-surface-container-high': '#EBE3D3',
+        'light-surface-container-highest': '#E3DAC7',
+        'light-on-surface': '#1F1B10',
+        'light-surface-variant': '#EDE2C6',
+        'light-on-surface-variant': '#4D4632',
+        'light-outline': '#7F765F',
+        'light-outline-variant': '#D1C6AB',
+        'light-inverse-surface': '#1E1C18',
+        'light-inverse-on-surface': '#F9F0DD',
+        'light-inverse-primary': '#FFD100',
+        'dark-primary': '#FFD100',
+        'dark-on-primary': '#231B00',
+        'dark-primary-container': '#564500',
+        'dark-on-primary-container': '#FFE07F',
+        'dark-secondary': '#DDC579',
+        'dark-on-secondary': '#3C2F00',
+        'dark-secondary-container': '#584705',
+        'dark-on-secondary-container': '#FBE192',
+        'dark-tertiary': '#8DF2FF',
+        'dark-on-tertiary': '#00363C',
+        'dark-tertiary-container': '#004F56',
+        'dark-on-tertiary-container': '#CCF9FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14120E',
+        'dark-on-background': '#EBE2CF',
+        'dark-surface': '#181611',
+        'dark-surface-dim': '#12100C',
+        'dark-surface-bright': '#2E2A22',
+        'dark-surface-container-lowest': '#100E0A',
+        'dark-surface-container-low': '#1E1C16',
+        'dark-surface-container': '#24211A',
+        'dark-surface-container-high': '#2E2A22',
+        'dark-surface-container-highest': '#39342B',
+        'dark-on-surface': '#F5EFE0',
+        'dark-surface-variant': '#4D4632',
+        'dark-on-surface-variant': '#D1C6AB',
+        'dark-outline': '#9A9077',
+        'dark-outline-variant': '#4D4632',
+        'dark-inverse-surface': '#EBE2CF',
+        'dark-inverse-on-surface': '#1F1B10',
+        'dark-inverse-primary': '#725C00',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Albert Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700;800&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between p-gutter-lg gap-gutter-lg max-w-7xl mx-auto">
+
+    <!-- TV Top Wayfinding Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-dark-outline-variant pb-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="px-gutter-md py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-headline text-title-md">
+          <span data-design-text-token="title-md">AMS • CANLI SALON TV</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">
+            SEANS B — EMOM ENGINE &amp; SLED POWER
+          </h1>
+          <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+            Grup: Open &amp; Pro Akşam Seansı • 14 Sporcu Aktif • Faz: BUILD (×0.90)
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-wayfinding-green text-on-wayfinding-green font-label text-label-lg" data-design-text-token="label-lg">
+          CANLI YAYIN
+        </span>
+        <a href="../coach-live-console/AntrenorCanliKonsol.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+          <span>Konsola Dön</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Giant Glanceable Timer & Active Station -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch flex-1">
+      <!-- Left: Giant Countdown -->
+      <section class="lg:col-span-7 bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <div class="flex items-center justify-between">
+          <span id="tv-block-badge" class="px-gutter-md py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-label text-label-lg" data-design-text-token="label-lg">
+            BLOK 2 / 4 • ANA İSTASYON (EMOM 16 DK)
+          </span>
+          <span class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-md">
+            TUR 06 / 16
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div id="tv-clock" class="font-mono text-display-lg text-signal-yellow tabular-nums" style="font-size: 96px; line-height: 1;" data-design-text-token="display-lg">
+            00:42
+          </div>
+          <h2 id="tv-station-name" class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">
+            Sled Push 2×25m @ 152 kg + 400m Koşu
+          </h2>
+          <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+            Hedef Tempo: 4.45 dk/km • Geçiş Süresi Maksimum 15 sn
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-md border-t border-dark-outline-variant">
+          <button id="tv-toggle" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-signal-yellow text-on-signal-yellow font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">pause</span>
+            <span id="tv-toggle-label">Duraklat</span>
+          </button>
+          <button id="tv-next-block" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-dark-outline-variant bg-dark-surface-container-high text-dark-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">skip_next</span>
+            <span>Sonraki Blok &amp; Şarkı</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Next Up Queue + Lane Summary -->
+      <section class="lg:col-span-5 flex flex-col gap-gutter-lg">
+        <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">SIRADAKİ BLOKLAR</span>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between">
+              <div>
+                <p class="font-headline text-title-md text-dark-on-surface" data-design-text-token="title-md">Blok 3: Aktif Dinlenme</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Nabız Düşürme &amp; Su Molası • 98 BPM</p>
+              </div>
+              <span class="font-mono text-mono-md text-dark-tertiary tabular-nums">03:00</span>
+            </div>
+            <div class="p-gutter-md rounded bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between">
+              <div>
+                <p class="font-headline text-title-md text-dark-on-surface" data-design-text-token="title-md">Blok 4: Wall Ball Finisher</p>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">100 Tekrar For Time • 152 BPM</p>
+              </div>
+              <span class="font-mono text-mono-md text-signal-yellow tabular-nums">06:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-dark-surface-container-low border border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">ÖNDE GELEN SPORCULAR (CANLI)</span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="p-gutter-sm rounded bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between">
+              <span class="font-body text-body-md text-dark-on-surface">Ahmet T.</span>
+              <span class="font-mono text-mono-sm text-signal-yellow tabular-nums">Tur 6</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between">
+              <span class="font-body text-body-md text-dark-on-surface">Zeynep K.</span>
+              <span class="font-mono text-mono-sm text-signal-yellow tabular-nums">Tur 6</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between">
+              <span class="font-body text-body-md text-dark-on-surface">Mert Y.</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Tur 5</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-dark-surface-container border border-dark-outline-variant flex items-center justify-between">
+              <span class="font-body text-body-md text-dark-on-surface">Elif S.</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Tur 5</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Spotify Now Playing & BPM Sync Footer -->
+    <footer class="bg-dark-surface-container border border-dark-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-10 h-10 rounded bg-wayfinding-green text-on-wayfinding-green flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">music_note</span>
+        </div>
+        <div>
+          <p class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">SPOTIFY SALON SENKRONİZASYONU • OTOMATİK BPM GEÇİŞİ AKTİF</p>
+          <p id="spotify-track" class="font-headline text-title-md text-dark-on-surface" data-design-text-token="title-md">
+            Till I Collapse — Eminem • Playlist: HYROX Sled Drive
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <span id="spotify-bpm" class="px-gutter-md py-gutter-xs rounded-sm bg-dark-surface-container-high border border-dark-outline-variant font-mono text-mono-md text-signal-yellow tabular-nums">
+          144 BPM
+        </span>
+        <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Cihaz: Salon Ana Amfi (Spotify Connect)</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var blocks = [
+        { badge: "BLOK 2 / 4 • ANA İSTASYON (EMOM 16 DK)", station: "Sled Push 2×25m @ 152 kg + 400m Koşu", sec: 42, track: "Till I Collapse — Eminem • Playlist: HYROX Sled Drive", bpm: "144 BPM" },
+        { badge: "BLOK 3 / 4 • AKTİF DİNLENME", station: "Nabız Düşürme & Su Molası", sec: 180, track: "Weightless — Marconi Union • Playlist: Recovery Pulse", bpm: "98 BPM" },
+        { badge: "BLOK 4 / 4 • WALL BALL FINISHER", station: "100 Tekrar Wall Ball @ 6/9 kg", sec: 360, track: "Sandstorm — Darude • Playlist: Peak Finisher 150+", bpm: "152 BPM" }
+      ];
+      var idx = 0;
+      var running = true;
+      var secLeft = blocks[0].sec;
+
+      function fmt(s) {
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return (m < 10 ? "0" + m : m) + ":" + (r < 10 ? "0" + r : r);
+      }
+
+      setInterval(function () {
+        if (!running) return;
+        if (secLeft > 0) secLeft--;
+        document.getElementById("tv-clock").textContent = fmt(secLeft);
+      }, 1000);
+
+      document.getElementById("tv-toggle").addEventListener("click", function () {
+        running = !running;
+        document.getElementById("tv-toggle-label").textContent = running ? "Duraklat" : "Devam Et";
+      });
+
+      document.getElementById("tv-next-block").addEventListener("click", function () {
+        idx = (idx + 1) % blocks.length;
+        var b = blocks[idx];
+        secLeft = b.sec;
+        document.getElementById("tv-block-badge").textContent = b.badge;
+        document.getElementById("tv-station-name").textContent = b.station;
+        document.getElementById("tv-clock").textContent = fmt(secLeft);
+        document.getElementById("spotify-track").textContent = b.track;
+        document.getElementById("spotify-bpm").textContent = b.bpm;
+      });
+    })();
+  </script>
+
+
+</body></html>

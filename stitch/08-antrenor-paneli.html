@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antrenör Yönetim Paneli — Schiphol Hyrox Wayfinding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e4d736ef37346fec===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'signal-yellow': '#FFD100',
+        'on-signal-yellow': '#1F1B10',
+        'wayfinding-green': '#0E7A45',
+        'on-wayfinding-green': '#FFFFFF',
+        'wayfinding-amber': '#A15C07',
+        'on-wayfinding-amber': '#FFFFFF',
+        'light-primary': '#725C00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFD100',
+        'light-on-primary-container': '#231B00',
+        'light-secondary': '#6F5D1C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FBE192',
+        'light-on-secondary-container': '#3C2F00',
+        'light-tertiary': '#006972',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCF9FF',
+        'light-on-tertiary-container': '#00363C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F5F0',
+        'light-on-background': '#1F1B10',
+        'light-surface': '#FFFDF9',
+        'light-surface-dim': '#E8E2D5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F4EC',
+        'light-surface-container': '#F2ECE0',
+        'light-surface-container-high': '#EBE3D3',
+        'light-surface-container-highest': '#E3DAC7',
+        'light-on-surface': '#1F1B10',
+        'light-surface-variant': '#EDE2C6',
+        'light-on-surface-variant': '#4D4632',
+        'light-outline': '#7F765F',
+        'light-outline-variant': '#D1C6AB',
+        'light-inverse-surface': '#1E1C18',
+        'light-inverse-on-surface': '#F9F0DD',
+        'light-inverse-primary': '#FFD100',
+        'dark-primary': '#FFD100',
+        'dark-on-primary': '#231B00',
+        'dark-primary-container': '#564500',
+        'dark-on-primary-container': '#FFE07F',
+        'dark-secondary': '#DDC579',
+        'dark-on-secondary': '#3C2F00',
+        'dark-secondary-container': '#584705',
+        'dark-on-secondary-container': '#FBE192',
+        'dark-tertiary': '#8DF2FF',
+        'dark-on-tertiary': '#00363C',
+        'dark-tertiary-container': '#004F56',
+        'dark-on-tertiary-container': '#CCF9FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14120E',
+        'dark-on-background': '#EBE2CF',
+        'dark-surface': '#181611',
+        'dark-surface-dim': '#12100C',
+        'dark-surface-bright': '#2E2A22',
+        'dark-surface-container-lowest': '#100E0A',
+        'dark-surface-container-low': '#1E1C16',
+        'dark-surface-container': '#24211A',
+        'dark-surface-container-high': '#2E2A22',
+        'dark-surface-container-highest': '#39342B',
+        'dark-on-surface': '#F5EFE0',
+        'dark-surface-variant': '#4D4632',
+        'dark-on-surface-variant': '#D1C6AB',
+        'dark-outline': '#9A9077',
+        'dark-outline-variant': '#4D4632',
+        'dark-inverse-surface': '#EBE2CF',
+        'dark-inverse-on-surface': '#1F1B10',
+        'dark-inverse-primary': '#725C00',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Albert Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700;800&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="bg-light-inverse-surface text-light-inverse-on-surface border-b border-light-outline sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-sm flex flex-col gap-gutter-sm">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="px-gutter-sm py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-headline text-title-md">
+              <span data-design-text-token="title-md">AMS • HYROX</span>
+            </div>
+            <div>
+              <h1 class="font-headline text-headline-md text-light-inverse-on-surface" data-design-text-token="headline-md">Antrenör Yönetim Paneli</h1>
+              <p class="font-body text-body-sm text-light-outline-variant" data-design-text-token="body-sm">Çoklu Sporcu Takibi, Ders Dışı Egzersiz Atama &amp; Tek Link Paylaşımı</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="btn-copy-share" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-signal-yellow text-on-signal-yellow font-label text-label-sm hover:bg-light-secondary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">link</span>
+              <span>Tek Seferlik Öğrenci Linkini Kopyala</span>
+            </button>
+            <a href="../google-login/GirisEkrani.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-high">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_circle</span>
+              <span>Hesap</span>
+            </a>
+          </div>
+        </div>
+        <nav aria-label="Ana Uygulama Menüsü" class="flex flex-wrap items-center gap-gutter-xs bg-dark-surface-container-lowest p-gutter-xs rounded-md border border-dark-outline-variant">
+          <a href="../hyrox-planner/HyroxPlanner.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-inverse-on-surface hover:bg-dark-surface-container-high">Planlayıcı</a>
+          <a href="../weekly-calendar/HaftalikTakvim.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-inverse-on-surface hover:bg-dark-surface-container-high">Takvim</a>
+          <a href="../workout-timer/EgzersizZamanlayici.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-inverse-on-surface hover:bg-dark-surface-container-high">Zamanlayıcı</a>
+          <a href="../race-simulation/YarisSimulasyonu.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-inverse-on-surface hover:bg-dark-surface-container-high">Yarış Sim.</a>
+          <a href="../analytics-progress/PerformansAnalitigi.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-inverse-on-surface hover:bg-dark-surface-container-high">Analitik</a>
+          <a href="../athlete-profile/SporcuProfili.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-inverse-on-surface hover:bg-dark-surface-container-high">Profil &amp; PR</a>
+          <a href="../coach-dashboard/AntrenorPaneli.html" aria-current="page" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm bg-signal-yellow text-on-signal-yellow">Antrenör</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+        <article class="h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col justify-between">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Aktif Sporcu</span>
+          <span class="font-mono text-mono-lg text-light-on-surface tabular-nums">14 Sporcu</span>
+        </article>
+        <article class="h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col justify-between">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Ortalama Uyum</span>
+          <span class="font-mono text-mono-lg text-wayfinding-green tabular-nums">88%</span>
+        </article>
+        <article class="h-full rounded-md border border-light-outline-variant bg-signal-yellow p-gutter-md flex flex-col justify-between">
+          <span class="font-label text-label-sm text-on-signal-yellow uppercase">Yaklaşan Yarış</span>
+          <span class="font-mono text-mono-lg text-on-signal-yellow tabular-nums">HYROX Amsterdam • 6H</span>
+        </article>
+      </div>
+
+      <!-- Extra-Session (Ders Dışı) Assignment Card -->
+      <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-label text-label-sm">DERS DIŞI ÖDEV</span>
+            <h2 class="font-headline text-headline-md text-light-on-surface">Öğrenciye Ekstra Egzersiz Ata (Tek Linkle Senkronize)</h2>
+          </div>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Öğrenci aynı davet linkiyle girip kendi sonucunu kaydedebilir.</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-gutter-md items-end">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Sporcu</span>
+            <select id="assign-student" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-sm font-body text-body-sm focus:border-light-primary focus:ring-2 focus:ring-signal-yellow focus:outline-none">
+              <option>Ahmet Taner</option>
+              <option>Zeynep Kaya</option>
+              <option>Mert Demir</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Ders Dışı Egzersiz &amp; Hedef</span>
+            <input id="assign-drill" type="text" value="Ders Dışı: 4×25m Sled Pull + 20 dk Zone 2" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-sm font-body text-body-sm focus:border-light-primary focus:ring-2 focus:ring-signal-yellow focus:outline-none">
+          </label>
+          <div class="flex gap-gutter-xs">
+            <button id="btn-assign-drill" type="button" class="flex-1 px-gutter-md py-gutter-sm rounded bg-light-inverse-surface text-signal-yellow font-label text-label-lg hover:opacity-90">
+              Ödevi Gönder
+            </button>
+            <a id="btn-whatsapp-share" href="https://wa.me/?text=HYROX%20Ders%20D%C4%B1%C5%9F%C4%B1%20%C3%96devin%20Haz%C4%B1r%3A%20https%3A%2F%2Fhyrox.app%2Fjoin%2Fopen-1900" target="_blank" rel="noopener noreferrer" class="px-gutter-md py-gutter-sm rounded bg-wayfinding-green text-on-wayfinding-green font-label text-label-lg hover:opacity-90">
+              WhatsApp
+            </a>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+          <span class="font-label text-label-sm text-light-on-surface-variant">ANTRENÖR ARAÇLARI:</span>
+          <a href="../coach-live-console/AntrenorCanliKonsol.html" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface font-label text-label-sm hover:bg-signal-yellow">Canlı Ders Konsolu</a>
+          <a href="../attendance-makeup/YoklamaTelafi.html" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface font-label text-label-sm hover:bg-signal-yellow">Yoklama &amp; Telafi</a>
+          <a href="../group-management/SinifGrupYonetimi.html" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface font-label text-label-sm hover:bg-signal-yellow">Sınıf &amp; WhatsApp Davet</a>
+          <a href="../video-feedback/FormVideoGeriBildirim.html" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface font-label text-label-sm hover:bg-signal-yellow">Video İnceleme</a>
+          <a href="../notification-rules/BildirimKurallari.html" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface font-label text-label-sm hover:bg-signal-yellow">Bildirim Kuralları</a>
+          <a href="../club-report/KulupOzetRaporu.html" class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container text-light-on-surface font-label text-label-sm hover:bg-signal-yellow">Kulüp Raporu</a>
+        </div>
+        <div id="assign-feedback" class="hidden p-gutter-sm rounded bg-light-secondary-container font-body text-body-sm text-light-on-secondary-container"></div>
+      </section>
+
+      <!-- Roster Table -->
+      <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Sporcu Listesi &amp; Program Durumu</h2>
+          <input id="coach-search" type="search" placeholder="Sporcu veya kategori ara..." class="w-full sm:w-64 rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-xs font-body text-body-sm focus:border-light-primary focus:ring-2 focus:ring-signal-yellow focus:outline-none">
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-inverse-surface text-light-inverse-on-surface">
+              <tr>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase">Sporcu</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase">Kategori</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase">Aktif Plan</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase">Faz</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase">Uyum %</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase">Zayıf İstasyon</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase">Paylaşım</th>
+              </tr>
+            </thead>
+            <tbody id="roster-body" class="divide-y divide-light-outline-variant font-body text-body-sm"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const ATHLETES = [
+        { name: 'Ahmet Taner', div: 'Men Open', plan: 'Schiphol 12H', phase: 'BUILD', comp: '92%', weak: 'Wall Ball (#8)' },
+        { name: 'Zeynep Kaya', div: 'Women Open', plan: 'HYROX × GORUCK 8H', phase: 'PEAK', comp: '96%', weak: 'Sled Pull (#3)' },
+        { name: 'Mert Demir', div: 'Men Pro', plan: 'Schiphol 16H', phase: 'BASE', comp: '84%', weak: 'Sandbag Lunge (#7)' },
+        { name: 'Elif & Can', div: 'Mixed Doubles', plan: 'Schiphol 12H', phase: 'BUILD', comp: '89%', weak: 'Burpee Broad Jump (#4)' },
+        { name: 'Burak Yılmaz', div: 'Men Open', plan: 'HYROX × GORUCK 8H', phase: 'TAPER', comp: '100%', weak: '—' }
+      ];
+
+      function render(filter) {
+        const q = (filter || '').toLowerCase();
+        const rows = ATHLETES.filter(a => a.name.toLowerCase().includes(q) || a.div.toLowerCase().includes(q));
+        document.getElementById('roster-body').innerHTML = rows.map(a => `
+          <tr class="hover:bg-light-surface-container-low">
+            <td class="px-gutter-md py-gutter-sm font-title text-title-md text-light-on-surface">${a.name}</td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm">${a.div}</td>
+            <td class="px-gutter-md py-gutter-sm">${a.plan}</td>
+            <td class="px-gutter-md py-gutter-sm"><span class="px-gutter-sm py-gutter-xs rounded-full bg-signal-yellow text-on-signal-yellow font-label text-label-sm">${a.phase}</span></td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-wayfinding-green font-bold tabular-nums">${a.comp}</td>
+            <td class="px-gutter-md py-gutter-sm text-light-error">${a.weak}</td>
+            <td class="px-gutter-md py-gutter-sm">
+              <button type="button" class="copy-row-btn px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm hover:bg-signal-yellow hover:text-on-signal-yellow">Link Kopyala</button>
+            </td>
+          </tr>
+        `).join('');
+
+        document.querySelectorAll('.copy-row-btn').forEach(b => {
+          b.addEventListener('click', () => { b.textContent = 'Kopyalandı ✓'; });
+        });
+      }
+
+      document.getElementById('btn-assign-drill').addEventListener('click', () => {
+        const st = document.getElementById('assign-student').value;
+        const dr = document.getElementById('assign-drill').value;
+        try {
+          localStorage.setItem('hyrox_extra_assignment_v1', JSON.stringify({ student: st, drill: dr, loggedResult: '' }));
+        } catch (e) {}
+        const fb = document.getElementById('assign-feedback');
+        fb.textContent = `${st} için "${dr}" atandı. Öğrenci tek link üzerinden takvimine girip ağırlık/süre ve RPE kaydı girebilir.`;
+        fb.classList.remove('hidden');
+      });
+
+      document.getElementById('coach-search').addEventListener('input', (e) => render(e.target.value));
+      document.getElementById('btn-copy-share').addEventListener('click', (e) => {
+        e.target.closest('button').querySelector('span:last-child').textContent = 'Öğrenci Linki Kopyalandı ✓';
+      });
+      render('');
+    })();
+  </script>
+
+
+</body></html>
