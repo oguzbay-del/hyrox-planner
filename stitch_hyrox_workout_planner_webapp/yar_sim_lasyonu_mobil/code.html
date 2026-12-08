@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yarış Simülasyonu (Mobil) — Schiphol Hyrox Wayfinding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'signal-yellow': '#FFD100',
+        'on-signal-yellow': '#1F1B10',
+        'wayfinding-green': '#0E7A45',
+        'on-wayfinding-green': '#FFFFFF',
+        'wayfinding-amber': '#A15C07',
+        'on-wayfinding-amber': '#FFFFFF',
+        'light-primary': '#725C00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFD100',
+        'light-on-primary-container': '#231B00',
+        'light-secondary': '#6F5D1C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FBE192',
+        'light-on-secondary-container': '#3C2F00',
+        'light-tertiary': '#006972',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCF9FF',
+        'light-on-tertiary-container': '#00363C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F5F0',
+        'light-on-background': '#1F1B10',
+        'light-surface': '#FFFDF9',
+        'light-surface-dim': '#E8E2D5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F4EC',
+        'light-surface-container': '#F2ECE0',
+        'light-surface-container-high': '#EBE3D3',
+        'light-surface-container-highest': '#E3DAC7',
+        'light-on-surface': '#1F1B10',
+        'light-surface-variant': '#EDE2C6',
+        'light-on-surface-variant': '#4D4632',
+        'light-outline': '#7F765F',
+        'light-outline-variant': '#D1C6AB',
+        'light-inverse-surface': '#1E1C18',
+        'light-inverse-on-surface': '#F9F0DD',
+        'light-inverse-primary': '#FFD100',
+        'dark-primary': '#FFD100',
+        'dark-on-primary': '#231B00',
+        'dark-primary-container': '#564500',
+        'dark-on-primary-container': '#FFE07F',
+        'dark-secondary': '#DDC579',
+        'dark-on-secondary': '#3C2F00',
+        'dark-secondary-container': '#584705',
+        'dark-on-secondary-container': '#FBE192',
+        'dark-tertiary': '#8DF2FF',
+        'dark-on-tertiary': '#00363C',
+        'dark-tertiary-container': '#004F56',
+        'dark-on-tertiary-container': '#CCF9FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14120E',
+        'dark-on-background': '#EBE2CF',
+        'dark-surface': '#181611',
+        'dark-surface-dim': '#12100C',
+        'dark-surface-bright': '#2E2A22',
+        'dark-surface-container-lowest': '#100E0A',
+        'dark-surface-container-low': '#1E1C16',
+        'dark-surface-container': '#24211A',
+        'dark-surface-container-high': '#2E2A22',
+        'dark-surface-container-highest': '#39342B',
+        'dark-on-surface': '#F5EFE0',
+        'dark-surface-variant': '#4D4632',
+        'dark-on-surface-variant': '#D1C6AB',
+        'dark-outline': '#9A9077',
+        'dark-outline-variant': '#4D4632',
+        'dark-inverse-surface': '#EBE2CF',
+        'dark-inverse-on-surface': '#1F1B10',
+        'dark-inverse-primary': '#725C00',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Albert Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700;800&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Top Bar -->
+    <header class="bg-light-inverse-surface text-light-inverse-on-surface px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../race-day-card/YarisGunuKarti.html" class="p-gutter-xs rounded bg-dark-surface-container text-dark-on-surface" aria-label="Geri">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <p class="font-label text-label-sm text-signal-yellow" data-design-text-token="label-sm">AMS • 16 SEGMENT</p>
+          <h1 class="font-headline text-title-md text-light-inverse-on-surface" data-design-text-token="title-md">Yarış Simülasyonu</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-xs bg-dark-surface-container p-gutter-xs rounded border border-dark-outline-variant">
+        <button type="button" data-mode="SOLO" class="m-mode-btn px-gutter-sm py-gutter-xs rounded bg-signal-yellow text-on-signal-yellow font-label text-label-sm">Solo</button>
+        <button type="button" data-mode="DOUBLES" class="m-mode-btn px-gutter-sm py-gutter-xs rounded text-dark-on-surface font-label text-label-sm">Doubles</button>
+      </div>
+    <div class="max-w-7xl mx-auto px-gutter-md pb-gutter-xs flex justify-end"><a href="../notification-center/BildirimMerkezi.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-high" aria-label="Bildirimler"><span class="material-symbols-outlined text-title-md text-signal-yellow" aria-hidden="true">notifications</span><span class="px-gutter-xs rounded-full bg-signal-yellow text-on-signal-yellow font-mono text-mono-sm tabular-nums">2</span></a></div>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Live Split Clock -->
+      <section class="rounded-md bg-dark-background text-dark-on-background border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="px-gutter-sm py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-label text-label-sm" data-design-text-token="label-sm">AKTİF SEGMENT</span>
+          <span id="m-seg-idx" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1 / 16</span>
+        </div>
+        <h2 id="m-seg-name" class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">1. Koşu (1000m)</h2>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="m-sim-clock" class="font-mono text-display-lg-mobile text-signal-yellow tabular-nums" data-design-text-token="display-lg-mobile">00:00</span>
+          <span id="m-seg-target" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Hedef: 05:15</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+          <button id="m-sim-start" type="button" class="py-gutter-sm rounded bg-signal-yellow text-on-signal-yellow font-label text-label-lg">Başlat</button>
+          <button id="m-sim-split" type="button" class="py-gutter-sm rounded bg-wayfinding-green text-on-wayfinding-green font-label text-label-lg">Split Kaydet</button>
+        </div>
+      </section>
+
+      <!-- Compact Roxzone Map -->
+      <div class="relative rounded-md overflow-hidden border border-light-outline-variant">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAsIO9hg6-q3Aiz8Y4bbPqM6nWcm7F7Hq4dHMgtW0WoJr9MRAItweFIPNaSNJDvXEPIUAuKol6Du1DvQXzxNuI95qigyR5Lg3HomW2CAXwluP1NlILPUcHdmCFSO-9iomuGHvnnTYYf6KNz2X5CIoAoeTp4qem9_UAjrOJpEPVpCiECG_d2c3zMjBsg1NitLLBkSZxiuJY2v1gOZHzpxQCgguubOctg71lxGzNF9fumpshn-Bj9MWQLdj-Yd1Kt" alt="HYROX Roxzone Parkur Akışı" class="w-full h-28 object-cover">
+        <span class="absolute bottom-2 left-2 px-gutter-sm py-gutter-xs rounded-sm bg-dark-background/85 text-signal-yellow font-mono text-mono-sm" data-design-text-token="mono-sm">ROXZONE • SONRAKİ: SKIERG</span>
+      </div>
+
+      <!-- Upcoming Segments List -->
+      <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-xs">
+          <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Segment Akışı</h3>
+          <a href="../rulebook-standards-mobile/HyroxKuralKitabiMobil.html" class="font-label text-label-sm text-light-primary hover:underline">Standartlar →</a>
+        </div>
+        <div id="m-sim-list" class="flex flex-col gap-gutter-xs"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      let mode = 'SOLO', sec = 0, timer = null, idx = 0;
+      const SEGS = [
+        { name: 'Koşu 1 (1000m)', target: '05:15', share: 'Birlikte' },
+        { name: 'SkiErg (1000m)', target: '04:05', share: '500m / 500m' },
+        { name: 'Koşu 2 (1000m)', target: '05:20', share: 'Birlikte' },
+        { name: 'Sled Push (50m)', target: '02:35', share: '2x12.5m / 2x12.5m' },
+        { name: 'Koşu 3 (1000m)', target: '05:25', share: 'Birlikte' },
+        { name: 'Sled Pull (50m)', target: '03:50', share: '2x12.5m / 2x12.5m' }
+      ];
+      const splits = new Array(SEGS.length).fill('—');
+
+      function fmt(s) {
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+
+      function render() {
+        const cur = SEGS[idx] || SEGS[SEGS.length - 1];
+        document.getElementById('m-seg-idx').textContent = `${Math.min(idx + 1, 16)} / 16`;
+        document.getElementById('m-seg-name').textContent = idx < SEGS.length ? `${idx + 1}. ${cur.name}` : 'Simülasyon Tamamlandı';
+        document.getElementById('m-seg-target').textContent = `Hedef: ${cur.target}`;
+        document.getElementById('m-sim-list').innerHTML = SEGS.map((s, i) => `
+          <div class="p-gutter-sm rounded border ${i === idx ? 'border-light-primary bg-light-secondary-container' : 'border-light-outline-variant bg-light-surface-container-low'} flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p class="font-title text-title-md text-light-on-surface">${i + 1}. ${s.name}</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">${mode === 'DOUBLES' ? s.share : 'Solo'} • Hedef ${s.target}</p>
+            </div>
+            <span class="font-mono text-mono-sm tabular-nums ${splits[i] === '—' ? 'text-light-on-surface-variant' : 'px-gutter-sm py-gutter-xs rounded-sm bg-wayfinding-green text-on-wayfinding-green'}">${splits[i]}</span>
+          </div>
+        `).join('');
+      }
+
+      document.querySelectorAll('.m-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          mode = btn.dataset.mode;
+          document.querySelectorAll('.m-mode-btn').forEach(b => {
+            b.className = b.dataset.mode === mode
+              ? 'm-mode-btn px-gutter-sm py-gutter-xs rounded bg-signal-yellow text-on-signal-yellow font-label text-label-sm'
+              : 'm-mode-btn px-gutter-sm py-gutter-xs rounded text-dark-on-surface font-label text-label-sm';
+          });
+          render();
+        });
+      });
+
+      document.getElementById('m-sim-start').addEventListener('click', (e) => {
+        if (timer) { clearInterval(timer); timer = null; e.target.textContent = 'Devam Et'; }
+        else {
+          timer = setInterval(() => { sec++; document.getElementById('m-sim-clock').textContent = fmt(sec); }, 1000);
+          e.target.textContent = 'Duraklat';
+        }
+      });
+
+      document.getElementById('m-sim-split').addEventListener('click', () => {
+        if (idx < SEGS.length) {
+          splits[idx] = fmt(sec);
+          idx++;
+          render();
+        }
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>
