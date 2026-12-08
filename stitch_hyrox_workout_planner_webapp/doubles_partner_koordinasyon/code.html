@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doubles Partner Koordinasyon — Schiphol Hyrox</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'signal-yellow': '#FFD100',
+        'on-signal-yellow': '#1F1B10',
+        'wayfinding-green': '#0E7A45',
+        'on-wayfinding-green': '#FFFFFF',
+        'wayfinding-amber': '#A15C07',
+        'on-wayfinding-amber': '#FFFFFF',
+        'light-primary': '#725C00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFD100',
+        'light-on-primary-container': '#231B00',
+        'light-secondary': '#6F5D1C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FBE192',
+        'light-on-secondary-container': '#3C2F00',
+        'light-tertiary': '#006972',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCF9FF',
+        'light-on-tertiary-container': '#00363C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F5F0',
+        'light-on-background': '#1F1B10',
+        'light-surface': '#FFFDF9',
+        'light-surface-dim': '#E8E2D5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F4EC',
+        'light-surface-container': '#F2ECE0',
+        'light-surface-container-high': '#EBE3D3',
+        'light-surface-container-highest': '#E3DAC7',
+        'light-on-surface': '#1F1B10',
+        'light-surface-variant': '#EDE2C6',
+        'light-on-surface-variant': '#4D4632',
+        'light-outline': '#7F765F',
+        'light-outline-variant': '#D1C6AB',
+        'light-inverse-surface': '#1E1C18',
+        'light-inverse-on-surface': '#F9F0DD',
+        'light-inverse-primary': '#FFD100',
+        'dark-primary': '#FFD100',
+        'dark-on-primary': '#231B00',
+        'dark-primary-container': '#564500',
+        'dark-on-primary-container': '#FFE07F',
+        'dark-secondary': '#DDC579',
+        'dark-on-secondary': '#3C2F00',
+        'dark-secondary-container': '#584705',
+        'dark-on-secondary-container': '#FBE192',
+        'dark-tertiary': '#8DF2FF',
+        'dark-on-tertiary': '#00363C',
+        'dark-tertiary-container': '#004F56',
+        'dark-on-tertiary-container': '#CCF9FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14120E',
+        'dark-on-background': '#EBE2CF',
+        'dark-surface': '#181611',
+        'dark-surface-dim': '#12100C',
+        'dark-surface-bright': '#2E2A22',
+        'dark-surface-container-lowest': '#100E0A',
+        'dark-surface-container-low': '#1E1C16',
+        'dark-surface-container': '#24211A',
+        'dark-surface-container-high': '#2E2A22',
+        'dark-surface-container-highest': '#39342B',
+        'dark-on-surface': '#F5EFE0',
+        'dark-surface-variant': '#4D4632',
+        'dark-on-surface-variant': '#D1C6AB',
+        'dark-outline': '#9A9077',
+        'dark-outline-variant': '#4D4632',
+        'dark-inverse-surface': '#EBE2CF',
+        'dark-inverse-on-surface': '#1F1B10',
+        'dark-inverse-primary': '#725C00',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Albert Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700;800&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="bg-light-inverse-surface text-light-inverse-on-surface border-b border-light-outline sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="px-gutter-sm py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-headline text-title-md">AMS • HYROX</div>
+            <div>
+              <h1 class="font-headline text-headline-md text-light-inverse-on-surface">Doubles (Çiftler) Partner Koordinasyon</h1>
+              <p class="font-body text-body-sm text-light-outline-variant">İstasyon Görev Paylaşımı • Ortak Hedef Süre: 01:08:00</p>
+            </div>
+          </div>
+          <a href="../race-simulation/YarisSimulasyonu.html" class="px-gutter-md py-gutter-sm rounded bg-signal-yellow text-on-signal-yellow font-label text-label-lg">Simülasyonda Test Et</a>
+        </div>
+        <nav aria-label="Ana Uygulama Menüsü" class="flex flex-wrap items-center gap-gutter-xs bg-dark-surface-container-lowest p-gutter-xs rounded-md border border-dark-outline-variant">
+          <a href="../hyrox-planner/HyroxPlanner.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-inverse-on-surface hover:bg-dark-surface-container-high">Planlayıcı</a>
+          <a href="../weekly-calendar/HaftalikTakvim.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-inverse-on-surface hover:bg-dark-surface-container-high">Takvim</a>
+          <a href="../workout-timer/EgzersizZamanlayici.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-inverse-on-surface hover:bg-dark-surface-container-high">Zamanlayıcı</a>
+          <a href="../race-simulation/YarisSimulasyonu.html" aria-current="page" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm bg-signal-yellow text-on-signal-yellow">Yarış Sim.</a>
+          <a href="../analytics-progress/PerformansAnalitigi.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-inverse-on-surface hover:bg-dark-surface-container-high">Analitik</a>
+          <a href="../analytics-progress/PerformansAnalitigi.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-inverse-on-surface hover:bg-dark-surface-container-high">Profil &amp; PR</a>
+          <a href="../coach-dashboard/AntrenorPaneli.html" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-inverse-on-surface hover:bg-dark-surface-container-high">Antrenör</a>
+        </nav>
+      </div>
+    <div class="max-w-7xl mx-auto px-gutter-md pb-gutter-xs flex justify-end"><a href="../notification-center/BildirimMerkezi.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-high" aria-label="Bildirimler"><span class="material-symbols-outlined text-title-md text-signal-yellow" aria-hidden="true">notifications</span><span class="px-gutter-xs rounded-full bg-signal-yellow text-on-signal-yellow font-mono text-mono-sm tabular-nums">2</span></a></div>
+    </header>
+
+    <main class="max-w-5xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCcxZx4Nyn8mL92YdYgDxx8wJFR77HfsJjoPHsnYdWueLksX32g9DC862JSZuQojrJRH5Yc6Sx482wUodZyEoP-LKf4IfbFZRhZSWk7mzGL7M72SwjhriXC-h8s-NR-jQLTje6ciyZmVSlTfBGFSrqDYX8NUbH_G3wGI6dsWtiHrg9xkdjQtK55KIX3mcY6L4qwoudBrt_oH7cdhxyCpUoMKM5hjdcP-h9bpcUCeOe20W7wKiqtjZTIqxtIOJNY" alt="Partner A: Ahmet Taner" class="w-16 h-16 rounded-md object-cover border-2 border-signal-yellow shrink-0">
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant">PARTNER A</p>
+            <h2 class="font-headline text-headline-md text-light-on-surface">Ahmet Taner</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Ağırlık İstasyonları: Sled Push, Farmers Carry, Wall Ball (%60)</p>
+          </div>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXseHQPUwsfQbWe331Of63hb-Jams5yqqDV9AjCxKv9sOQgsHwEGA8oBcw-rLeFwVOPGmlUFMVv_H4ZQgA2qib3zCgDhH_5MkewE00Zm6bl9oKZC6eHaxLDaJLrV0ZTe1OHS5ymbF8VHOTxLQ8GA9Ar4iJOoSd4f_Y0oo085gmneQ18MHgCEHQVfWiUCZYvWOGMKqZKCCdg1TsXCXPYjJ2XqLIXGGGgq-h0jSx7pP0UvIJSAAjp8i73LprpA" alt="Partner B Erg ve Tempo İstasyonları" class="w-16 h-16 rounded-md object-cover border border-light-outline-variant shrink-0">
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant">PARTNER B</p>
+            <h2 class="font-headline text-headline-md text-light-on-surface">Mert Yılmaz</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Erg &amp; Tempo İstasyonları: SkiErg, Row, Burpee Broad Jump (%60)</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
+              <th class="py-gutter-sm">İstasyon</th>
+              <th class="py-gutter-sm">Ahmet Payı</th>
+              <th class="py-gutter-sm">Mert Payı</th>
+              <th class="py-gutter-sm text-right">Hedef Split</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant font-body text-body-md">
+            <tr><td class="py-gutter-sm font-headline">1. SkiErg (1000m)</td><td class="py-gutter-sm font-mono">400m</td><td class="py-gutter-sm font-mono">600m</td><td class="py-gutter-sm text-right font-mono tabular-nums">03:35</td></tr>
+            <tr><td class="py-gutter-sm font-headline">2. Sled Push (50m)</td><td class="py-gutter-sm font-mono">37.5m</td><td class="py-gutter-sm font-mono">12.5m</td><td class="py-gutter-sm text-right font-mono tabular-nums">02:10</td></tr>
+            <tr><td class="py-gutter-sm font-headline">3. Sled Pull (50m)</td><td class="py-gutter-sm font-mono">25m</td><td class="py-gutter-sm font-mono">25m</td><td class="py-gutter-sm text-right font-mono tabular-nums">02:45</td></tr>
+            <tr><td class="py-gutter-sm font-headline">8. Wall Balls (100)</td><td class="py-gutter-sm font-mono">60 tekrar</td><td class="py-gutter-sm font-mono">40 tekrar</td><td class="py-gutter-sm text-right font-mono tabular-nums">03:20</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

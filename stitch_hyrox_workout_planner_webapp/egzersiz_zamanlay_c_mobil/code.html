@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Egzersiz Zamanlayıcı (Mobil) — Schiphol Hyrox Wayfinding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'signal-yellow': '#FFD100',
+        'on-signal-yellow': '#1F1B10',
+        'wayfinding-green': '#0E7A45',
+        'on-wayfinding-green': '#FFFFFF',
+        'wayfinding-amber': '#A15C07',
+        'on-wayfinding-amber': '#FFFFFF',
+        'light-primary': '#725C00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFD100',
+        'light-on-primary-container': '#231B00',
+        'light-secondary': '#6F5D1C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FBE192',
+        'light-on-secondary-container': '#3C2F00',
+        'light-tertiary': '#006972',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCF9FF',
+        'light-on-tertiary-container': '#00363C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F5F0',
+        'light-on-background': '#1F1B10',
+        'light-surface': '#FFFDF9',
+        'light-surface-dim': '#E8E2D5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F4EC',
+        'light-surface-container': '#F2ECE0',
+        'light-surface-container-high': '#EBE3D3',
+        'light-surface-container-highest': '#E3DAC7',
+        'light-on-surface': '#1F1B10',
+        'light-surface-variant': '#EDE2C6',
+        'light-on-surface-variant': '#4D4632',
+        'light-outline': '#7F765F',
+        'light-outline-variant': '#D1C6AB',
+        'light-inverse-surface': '#1E1C18',
+        'light-inverse-on-surface': '#F9F0DD',
+        'light-inverse-primary': '#FFD100',
+        'dark-primary': '#FFD100',
+        'dark-on-primary': '#231B00',
+        'dark-primary-container': '#564500',
+        'dark-on-primary-container': '#FFE07F',
+        'dark-secondary': '#DDC579',
+        'dark-on-secondary': '#3C2F00',
+        'dark-secondary-container': '#584705',
+        'dark-on-secondary-container': '#FBE192',
+        'dark-tertiary': '#8DF2FF',
+        'dark-on-tertiary': '#00363C',
+        'dark-tertiary-container': '#004F56',
+        'dark-on-tertiary-container': '#CCF9FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14120E',
+        'dark-on-background': '#EBE2CF',
+        'dark-surface': '#181611',
+        'dark-surface-dim': '#12100C',
+        'dark-surface-bright': '#2E2A22',
+        'dark-surface-container-lowest': '#100E0A',
+        'dark-surface-container-low': '#1E1C16',
+        'dark-surface-container': '#24211A',
+        'dark-surface-container-high': '#2E2A22',
+        'dark-surface-container-highest': '#39342B',
+        'dark-on-surface': '#F5EFE0',
+        'dark-surface-variant': '#4D4632',
+        'dark-on-surface-variant': '#D1C6AB',
+        'dark-outline': '#9A9077',
+        'dark-outline-variant': '#4D4632',
+        'dark-inverse-surface': '#EBE2CF',
+        'dark-inverse-on-surface': '#1F1B10',
+        'dark-inverse-primary': '#725C00',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Albert Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700;800&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Top Bar -->
+    <header class="bg-light-inverse-surface text-light-inverse-on-surface px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../mobile-companion/MobilSalonEkrani.html" class="p-gutter-xs rounded bg-dark-surface-container text-dark-on-surface" aria-label="Geri">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <p class="font-label text-label-sm text-signal-yellow" data-design-text-token="label-sm">AMS • SAHA ZAMANLAYICI</p>
+          <h1 class="font-headline text-title-md text-light-inverse-on-surface" data-design-text-token="title-md">Egzersiz Zamanlayıcı</h1>
+        </div>
+      </div>
+      <span id="mt-mode-pill" class="px-gutter-sm py-gutter-xs rounded-sm bg-wayfinding-green text-on-wayfinding-green font-label text-label-sm" data-design-text-token="label-sm">EMOM</span>
+    <div class="max-w-7xl mx-auto px-gutter-md pb-gutter-xs flex justify-end"><a href="../notification-center/BildirimMerkezi.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-high" aria-label="Bildirimler"><span class="material-symbols-outlined text-title-md text-signal-yellow" aria-hidden="true">notifications</span><span class="px-gutter-xs rounded-full bg-signal-yellow text-on-signal-yellow font-mono text-mono-sm tabular-nums">2</span></a></div>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Station Visual -->
+      <div class="relative rounded-md overflow-hidden border border-light-outline-variant">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXseHQPUwsfQbWe331Of63hb-Jams5yqqDV9AjCxKv9sOQgsHwEGA8oBcw-rLeFwVOPGmlUFMVv_H4ZQgA2qib3zCgDhH_5MkewE00Zm6bl9oKZC6eHaxLDaJLrV0ZTe1OHS5ymbF8VHOTxLQ8GA9Ar4iJOoSd4f_Y0oo085gmneQ18MHgCEHQVfWiUCZYvWOGMKqZKCCdg1TsXCXPYjJ2XqLIXGGGgq-h0jSx7pP0UvIJSAAjp8i73LprpA" alt="SkiErg ve Row İstasyon Zamanlayıcısı" class="w-full h-32 object-cover">
+        <span class="absolute bottom-2 left-2 px-gutter-sm py-gutter-xs rounded-sm bg-dark-background/85 text-signal-yellow font-mono text-mono-sm" data-design-text-token="mono-sm">BLOK: SKIERG + 400M KOŞU</span>
+      </div>
+
+      <!-- Mode Tabs -->
+      <div class="grid grid-cols-3 gap-gutter-xs bg-light-surface-container p-gutter-xs rounded-md border border-light-outline-variant">
+        <button type="button" data-tmode="EMOM" class="mt-mode-btn py-gutter-xs rounded bg-signal-yellow text-on-signal-yellow font-label text-label-sm">EMOM 16&#39;</button>
+        <button type="button" data-tmode="INTERVAL" class="mt-mode-btn py-gutter-xs rounded text-light-on-surface font-label text-label-sm">40/20 İnt.</button>
+        <button type="button" data-tmode="CHRONO" class="mt-mode-btn py-gutter-xs rounded text-light-on-surface font-label text-label-sm">Kronometre</button>
+      </div>
+
+      <!-- Giant Touch Timer Card -->
+      <section class="rounded-md bg-dark-background text-dark-on-background border border-dark-outline-variant p-gutter-lg flex flex-col items-center gap-gutter-md text-center">
+        <div class="w-full flex items-center justify-between">
+          <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">TUR</span>
+          <span id="mt-round" class="font-mono text-mono-md text-signal-yellow tabular-nums" data-design-text-token="mono-md">01 / 16</span>
+        </div>
+
+        <span id="mt-clock" class="font-mono text-display-lg-mobile text-dark-on-surface tabular-nums py-gutter-sm" data-design-text-token="display-lg-mobile">01:00</span>
+
+        <div class="w-full grid grid-cols-2 gap-gutter-sm">
+          <button id="mt-start" type="button" class="py-gutter-md rounded bg-signal-yellow text-on-signal-yellow font-label text-label-lg">Başlat</button>
+          <button id="mt-reset" type="button" class="py-gutter-md rounded border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface font-label text-label-lg">Sıfırla</button>
+        </div>
+      </section>
+
+      <!-- Next Block Preview + Quick Log Link -->
+      <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div>
+          <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">SEANS SONU</p>
+          <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Süre &amp; RPE Kaydını Gir</p>
+        </div>
+        <a href="../quick-log/DersDisiHizliKayit.html" class="px-gutter-md py-gutter-sm rounded bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-sm">
+          Hızlı Kayıt →
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      let mode = 'EMOM', sec = 60, timer = null, round = 1;
+      function fmt(s) {
+        return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      }
+      function updateUI() {
+        document.getElementById('mt-clock').textContent = fmt(sec);
+        document.getElementById('mt-round').textContent = `${String(round).padStart(2, '0')} / 16`;
+        document.getElementById('mt-mode-pill').textContent = mode;
+      }
+
+      document.querySelectorAll('.mt-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (timer) { clearInterval(timer); timer = null; document.getElementById('mt-start').textContent = 'Başlat'; }
+          mode = btn.dataset.tmode;
+          sec = mode === 'EMOM' ? 60 : mode === 'INTERVAL' ? 40 : 0;
+          round = 1;
+          document.querySelectorAll('.mt-mode-btn').forEach(b => {
+            b.className = b.dataset.tmode === mode
+              ? 'mt-mode-btn py-gutter-xs rounded bg-signal-yellow text-on-signal-yellow font-label text-label-sm'
+              : 'mt-mode-btn py-gutter-xs rounded text-light-on-surface font-label text-label-sm';
+          });
+          updateUI();
+        });
+      });
+
+      document.getElementById('mt-start').addEventListener('click', (e) => {
+        if (timer) { clearInterval(timer); timer = null; e.target.textContent = 'Devam Et'; }
+        else {
+          timer = setInterval(() => {
+            if (mode === 'CHRONO') { sec++; }
+            else {
+              if (sec > 0) sec--;
+              else { round++; sec = mode === 'EMOM' ? 60 : 40; }
+            }
+            updateUI();
+          }, 1000);
+          e.target.textContent = 'Duraklat';
+        }
+      });
+
+      document.getElementById('mt-reset').addEventListener('click', () => {
+        if (timer) { clearInterval(timer); timer = null; }
+        document.getElementById('mt-start').textContent = 'Başlat';
+        sec = mode === 'EMOM' ? 60 : mode === 'INTERVAL' ? 40 : 0;
+        round = 1;
+        updateUI();
+      });
+
+      updateUI();
+    })();
+  </script>
+
+
+</body></html>

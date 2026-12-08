@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Kullanıcı, N:N İlişki &amp; Duyuru Yönetimi — Schiphol Hyrox Wayfinding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'signal-yellow': '#FFD100',
+        'on-signal-yellow': '#1F1B10',
+        'wayfinding-green': '#0E7A45',
+        'on-wayfinding-green': '#FFFFFF',
+        'wayfinding-amber': '#A15C07',
+        'on-wayfinding-amber': '#FFFFFF',
+        'light-primary': '#725C00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFD100',
+        'light-on-primary-container': '#231B00',
+        'light-secondary': '#6F5D1C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FBE192',
+        'light-on-secondary-container': '#3C2F00',
+        'light-tertiary': '#006972',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCF9FF',
+        'light-on-tertiary-container': '#00363C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F5F0',
+        'light-on-background': '#1F1B10',
+        'light-surface': '#FFFDF9',
+        'light-surface-dim': '#E8E2D5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F4EC',
+        'light-surface-container': '#F2ECE0',
+        'light-surface-container-high': '#EBE3D3',
+        'light-surface-container-highest': '#E3DAC7',
+        'light-on-surface': '#1F1B10',
+        'light-surface-variant': '#EDE2C6',
+        'light-on-surface-variant': '#4D4632',
+        'light-outline': '#7F765F',
+        'light-outline-variant': '#D1C6AB',
+        'light-inverse-surface': '#1E1C18',
+        'light-inverse-on-surface': '#F9F0DD',
+        'light-inverse-primary': '#FFD100',
+        'dark-primary': '#FFD100',
+        'dark-on-primary': '#231B00',
+        'dark-primary-container': '#564500',
+        'dark-on-primary-container': '#FFE07F',
+        'dark-secondary': '#DDC579',
+        'dark-on-secondary': '#3C2F00',
+        'dark-secondary-container': '#584705',
+        'dark-on-secondary-container': '#FBE192',
+        'dark-tertiary': '#8DF2FF',
+        'dark-on-tertiary': '#00363C',
+        'dark-tertiary-container': '#004F56',
+        'dark-on-tertiary-container': '#CCF9FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#14120E',
+        'dark-on-background': '#EBE2CF',
+        'dark-surface': '#181611',
+        'dark-surface-dim': '#12100C',
+        'dark-surface-bright': '#2E2A22',
+        'dark-surface-container-lowest': '#100E0A',
+        'dark-surface-container-low': '#1E1C16',
+        'dark-surface-container': '#24211A',
+        'dark-surface-container-high': '#2E2A22',
+        'dark-surface-container-highest': '#39342B',
+        'dark-on-surface': '#F5EFE0',
+        'dark-surface-variant': '#4D4632',
+        'dark-on-surface-variant': '#D1C6AB',
+        'dark-outline': '#9A9077',
+        'dark-outline-variant': '#4D4632',
+        'dark-inverse-surface': '#EBE2CF',
+        'dark-inverse-on-surface': '#1F1B10',
+        'dark-inverse-primary': '#725C00',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Albert Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700;800&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Admin Header with Global Notification Bell -->
+    <header class="bg-light-inverse-surface text-light-inverse-on-surface border-b border-light-outline sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="px-gutter-sm py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-headline text-title-md">
+            <span data-design-text-token="title-md">AMS • ADMIN</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-headline-md text-light-inverse-on-surface" data-design-text-token="headline-md">Sistem Admin — N:N İlişki, Sınıf &amp; Duyuru Merkezi</h1>
+            <p class="font-body text-body-sm text-light-outline-variant" data-design-text-token="body-sm">Karşılıklı Onaylı Çoklu Bağlantılar (Admin Onayı Gerekmez) • Tüm Ekranlara Duyuru Yayını</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="../notification-center/BildirimMerkezi.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-high" aria-label="Bildirimler">
+            <span class="material-symbols-outlined text-title-md text-signal-yellow" aria-hidden="true">notifications</span>
+            <span class="px-gutter-xs rounded-full bg-signal-yellow text-on-signal-yellow font-mono text-mono-sm tabular-nums">2</span>
+          </a>
+          <a href="../coach-athlete-matching/SporcuAntrenorEslesme.html" class="px-gutter-md py-gutter-xs rounded bg-signal-yellow text-on-signal-yellow font-label text-label-sm">
+            QR &amp; Davet Merkezi
+          </a>
+          <a href="../coach-dashboard/AntrenorPaneli.html" class="px-gutter-md py-gutter-xs rounded border border-dark-outline-variant bg-dark-surface-container text-dark-on-surface font-label text-label-sm">
+            Antrenör Paneli
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Admin Overview Banner -->
+      <div class="relative rounded-md overflow-hidden border border-light-outline-variant">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTYN1eOeWCkS_OHaOcfGJt2765b4Ag4iVTsSgHvWJHm4lULHYAhzhbulH2BujGvXuEFDrSCTvuBKDux46_U7SYp7LNbph46JCa5v_g3b50wuM84gkhnzhzJBFCtU7jQgmBq4u5vE4oYP1RooI1wPoRhFGKcjWcsM9FJlk9c4IYw_2CbgJoAiLX_w2nD5hM-X1CcntJTJXVqxer-FiVYEhC8c_BkZ5CQ1zKtoMkUktTLEH-rH7JMpU" alt="HYROX Platform Yönetimi" class="w-full h-32 object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-dark-background/90 via-dark-background/60 to-transparent flex items-center px-gutter-lg">
+          <div>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-label text-label-sm" data-design-text-token="label-sm">YÖNETİM &amp; DUYURU</span>
+            <p class="font-headline text-headline-md text-dark-on-surface mt-gutter-xs" data-design-text-token="headline-md">N:N Çoklu Antrenör / Sporcu / Sınıf İlişkileri &amp; Genel Bildirim Yayını</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+          <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">TOPLAM ANTRENÖR</p>
+          <p class="font-mono text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">6</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+          <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">TOPLAM SPORCU</p>
+          <p class="font-mono text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">48</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+          <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">N:N AKTİF BAĞLANTI</p>
+          <p class="font-mono text-display-lg text-wayfinding-green tabular-nums" data-design-text-token="display-lg">64</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+          <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">AKTİF SINIF</p>
+          <p class="font-mono text-display-lg text-wayfinding-amber tabular-nums" data-design-text-token="display-lg">9</p>
+        </div>
+      </section>
+
+      <!-- Registered Users & Role Management -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Kayıtlı Kullanıcılar &amp; Rol Yönetimi</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kullanıcılar ilk Google girişinde rolünü seçer; Admin dilediği zaman rolü değiştirebilir.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span id="adm-role-toast" class="hidden px-gutter-sm py-gutter-xs rounded-sm bg-wayfinding-green text-on-wayfinding-green font-label text-label-sm">Kullanıcı rolü güncellendi ✓</span>
+            <button type="button" data-urole="ALL" class="u-role-filter px-gutter-sm py-gutter-xs rounded bg-signal-yellow text-on-signal-yellow font-label text-label-sm">Tümü</button>
+            <button type="button" data-urole="ATHLETE" class="u-role-filter px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface font-label text-label-sm">Sporcu</button>
+            <button type="button" data-urole="COACH" class="u-role-filter px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface font-label text-label-sm">Antrenör</button>
+            <button type="button" data-urole="BOTH" class="u-role-filter px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface font-label text-label-sm">Çift Rol</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-inverse-surface text-light-inverse-on-surface">
+              <tr>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase">Kullanıcı</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase">Google E-posta</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase">İlk Giriş Seçimi</th>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase">Aktif Rol (Admin Değiştir)</th>
+              </tr>
+            </thead>
+            <tbody id="adm-users-body" class="divide-y divide-light-outline-variant font-body text-body-sm"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Bottom Split: N:N Relationship Directory + Admin Global Notification Broadcast -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- N:N Relationship Directory (Read/Audit) -->
+        <section class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">N:N Kullanıcı &amp; Sınıf İlişkileri</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Kullanıcılar karşılıklı davet veya QR ile otomatik bağlanır.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" data-astatus="ALL" class="adm-filter px-gutter-sm py-gutter-xs rounded bg-signal-yellow text-on-signal-yellow font-label text-label-sm">Tümü</button>
+              <button type="button" data-astatus="APPROVED" class="adm-filter px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface font-label text-label-sm">Aktif</button>
+              <button type="button" data-astatus="PENDING" class="adm-filter px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface font-label text-label-sm">Davette</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-inverse-surface text-light-inverse-on-surface">
+                <tr>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase">Antrenör / Sınıf</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase">Sporcu</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase">Bağlantı</th>
+                  <th class="px-gutter-md py-gutter-sm font-label text-label-sm uppercase">Durum</th>
+                </tr>
+              </thead>
+              <tbody id="adm-table-body" class="divide-y divide-light-outline-variant font-body text-body-sm"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Admin Notification Broadcast -->
+        <aside class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Sistem Duyurusu Gönder</h2>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-label text-label-sm" data-design-text-token="label-sm">ÜST BİLDİRİM</span>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Hedef Kitle</span>
+            <select id="adm-target" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md">
+              <option>Tüm Kullanıcılar (Antrenör + Sporcu)</option>
+              <option>Yalnızca Antrenörler</option>
+              <option>Yalnızca Sporcular</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Duyuru Başlığı</span>
+            <input id="adm-msg-title" type="text" value="HYROX İstanbul 2027 Kayıtları Açıldı" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Mesaj İçeriği</span>
+            <textarea id="adm-msg-body" rows="3" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md">Yeni yarış takvimi ve güncel 2027 kategori ağırlıkları sisteme eklendi.</textarea>
+          </label>
+
+          <button id="btn-adm-broadcast" type="button" class="w-full py-gutter-sm rounded bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-lg">
+            Tüm Ekranlara Bildirim Gönder
+          </button>
+          <p id="adm-broadcast-toast" class="hidden font-label text-label-sm text-wayfinding-green text-center">Bildirim tüm kullanıcıların üst bildirim ziline iletildi ✓</p>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const USERS = [
+        { id: 'u1', name: 'Ahmet Taner', email: 'ahmet.taner@gmail.com', initial: 'Sporcu', role: 'ATHLETE' },
+        { id: 'u2', name: 'Kaan Demir', email: 'kaan.demir@gmail.com', initial: 'Antrenör', role: 'COACH' },
+        { id: 'u3', name: 'Ece Arslan', email: 'ece.arslan@gmail.com', initial: 'Antrenör', role: 'BOTH' },
+        { id: 'u4', name: 'Zeynep Kaya', email: 'zeynep.kaya@gmail.com', initial: 'Sporcu', role: 'ATHLETE' }
+      ];
+
+      const RELATIONS = [
+        { coach: 'Kaan Demir • Akşam 19:00 Engine', athlete: 'Ahmet Taner', type: 'QR + Sınıf (N:N)', status: 'APPROVED' },
+        { coach: 'Ece Arslan • Hafta Sonu Doubles', athlete: 'Ahmet Taner', type: 'Çoklu Sınıf (N:N)', status: 'APPROVED' },
+        { coach: 'Kaan Demir • Pro Takım', athlete: 'Zeynep Kaya', type: 'WhatsApp Davet', status: 'PENDING' },
+        { coach: 'Ece Arslan • Hafta Sonu Doubles', athlete: 'Mert Yılmaz', type: 'Karşılıklı Onay', status: 'APPROVED' }
+      ];
+
+      let filter = 'ALL';
+      let uFilter = 'ALL';
+
+      function renderUsers() {
+        const list = USERS.filter(u => uFilter === 'ALL' || u.role === uFilter);
+        document.getElementById('adm-users-body').innerHTML = list.map(u => `
+          <tr class="hover:bg-light-surface-container-low">
+            <td class="px-gutter-md py-gutter-sm font-headline text-title-md text-light-on-surface">${u.name}</td>
+            <td class="px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant">${u.email}</td>
+            <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant">${u.initial}</td>
+            <td class="px-gutter-md py-gutter-sm">
+              <select data-uid="${u.id}" class="adm-role-select rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface">
+                <option value="ATHLETE" ${u.role === 'ATHLETE' ? 'selected' : ''}>Sporcu</option>
+                <option value="COACH" ${u.role === 'COACH' ? 'selected' : ''}>Antrenör</option>
+                <option value="BOTH" ${u.role === 'BOTH' ? 'selected' : ''}>Sporcu + Antrenör</option>
+              </select>
+            </td>
+          </tr>
+        `).join('');
+
+        document.querySelectorAll('.adm-role-select').forEach(sel => {
+          sel.addEventListener('change', () => {
+            const target = USERS.find(x => x.id === sel.dataset.uid);
+            if (target) target.role = sel.value;
+            const toast = document.getElementById('adm-role-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2000);
+          });
+        });
+      }
+
+      function render() {
+        const rows = RELATIONS.filter(r => filter === 'ALL' || r.status === filter);
+        document.getElementById('adm-table-body').innerHTML = rows.map(r => `
+          <tr class="hover:bg-light-surface-container-low">
+            <td class="px-gutter-md py-gutter-sm font-headline text-title-md text-light-on-surface">${r.coach}</td>
+            <td class="px-gutter-md py-gutter-sm font-title text-title-md text-light-on-surface">${r.athlete}</td>
+            <td class="px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface-variant">${r.type}</td>
+            <td class="px-gutter-md py-gutter-sm">
+              <span class="px-gutter-sm py-gutter-xs rounded-sm font-label text-label-sm ${r.status === 'APPROVED' ? 'bg-wayfinding-green text-on-wayfinding-green' : 'bg-wayfinding-amber text-on-wayfinding-amber'}">
+                ${r.status === 'APPROVED' ? 'AKTİF' : 'BEKLİYOR'}
+              </span>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      document.querySelectorAll('.u-role-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          uFilter = btn.dataset.urole;
+          document.querySelectorAll('.u-role-filter').forEach(b => {
+            b.className = b.dataset.urole === uFilter
+              ? 'u-role-filter px-gutter-sm py-gutter-xs rounded bg-signal-yellow text-on-signal-yellow font-label text-label-sm'
+              : 'u-role-filter px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface font-label text-label-sm';
+          });
+          renderUsers();
+        });
+      });
+
+      document.querySelectorAll('.adm-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          filter = btn.dataset.astatus;
+          document.querySelectorAll('.adm-filter').forEach(b => {
+            b.className = b.dataset.astatus === filter
+              ? 'adm-filter px-gutter-sm py-gutter-xs rounded bg-signal-yellow text-on-signal-yellow font-label text-label-sm'
+              : 'adm-filter px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface font-label text-label-sm';
+          });
+          render();
+        });
+      });
+
+      document.getElementById('btn-adm-broadcast').addEventListener('click', () => {
+        document.getElementById('adm-broadcast-toast').classList.remove('hidden');
+      });
+
+      renderUsers();
+      render();
+    })();
+  </script>
+
+
+</body></html>
