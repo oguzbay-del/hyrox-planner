@@ -79,3 +79,37 @@ Bu doküman; uygulamadaki **tüm 29 ekranı** (22 Masaüstü, 7 Mobil) besleyen 
 - `GET /api/notifications` | `POST /api/notification-rules` — Üst bildirim zili / bildirim kutusu ve antrenör akıllı hatırlatma kuralları.
 - `POST /api/video-feedback` | `POST /api/video-feedback/:id/notes` — İstasyon form videosu yükleme ve saniye damgalı antrenör notu.
 - `PUT /api/doubles/pair` | `PUT /api/race-day/checklist` | `GET /api/reports/club-weekly` — Doubles paylaşımı, yarış günü cep kartı ve kulüp haftalık özeti.
+
+---
+
+## 5. Centr-Modeli Sıfır Sensörlü Kurulum, Ekipman İkame & FSM Oturum Kaydı Kontratları
+
+### A. Onboarding & Ekipman Envanteri (`POST /api/v1/athletes/onboarding`)
+- **Amaç:** Harici saat/sensör eşleştirmesi olmadan 4 adımlı kurulumu (`goal`, `raceDate`, `weeklyDays`, `pace5k`, `equipmentInventory`, `audioPrefs`) kaydetmek ve 12 haftalık `STARTER` / `ACCELERATOR` programını oluşturmak.
+- **İstek Gövdesi (JSON):**
+  - `goalPreset`: `"FIRST_TIMER" | "OPEN_TARGET" | "PRO_PREP" | "ENGINE_BUILDER"`
+  - `raceDate`: `ISO-8601 | null` (null ise standart 12 haftalık blok başlatılır)
+  - `weeklyDays`: `3 | 4 | 5 | 6`
+  - `division`: `"MEN_OPEN" | "WOMEN_OPEN" | "MEN_PRO" | "WOMEN_PRO" | "DOUBLES"`
+  - `pace5kSec`: `number`
+  - `missingEquipment`: `Array<"SkiErg" | "RowErg" | "Sled" | "WallBall">`
+  - `audioPrefs`: `{ voiceCues: boolean, audioDucking: boolean, castMode: boolean }`
+
+### B. Ekipman İkame Kuralı (`EquipmentSwapRule`)
+- Eksik ekipmanlar `WorkoutSession` derlenirken otomatik eşleştirilir:
+  - `SkiErg` → `Band Pull-Down / Slam Ball`
+  - `RowErg` → `Shuttle Run / Burpee`
+  - `Sled` → `Ağır Dumbbell Yürüyüşü / Bant İtişi`
+  - `WallBall` → `Dumbbell Thruster & Lunge`
+
+### C. Deterministik FSM Oturum & Split Kaydı (`POST /api/v1/workouts/fsm-session`)
+- **Amaç:** Drift-free monotonik saat (`performance.now()` delta) ile ölçülen tüm blok sürelerini, duraklatma toplamını, atlanan blokları ve seans sonu RPE/not bilgisini kalıcı hale getirmek.
+- **İstek Gövdesi (JSON):**
+  - `sessionStartTime`, `sessionEndTime`: `ISO-8601`
+  - `totalElapsedSec`: `number`
+  - `totalPausedSec`: `number`
+  - `estimatedKcal`: `number`
+  - `rpe`: `1..10`
+  - `note`: `string`
+  - `splits`: `Array<{ blockIndex, state: "WARMUP"|"RUNNING"|"STATION"|"REST", stationName, swappedFrom?: string, splitSec, totalSec, skipped: boolean }>`
+- **İleriye Dönük Uyumluluk:** İleride `HealthKit` / `Garmin` entegrasyonu eklendiğinde aynı `splits` ve `totalElapsedSec` şeması üzerine harici HR/GPS alanları opsiyonel olarak beslenir.

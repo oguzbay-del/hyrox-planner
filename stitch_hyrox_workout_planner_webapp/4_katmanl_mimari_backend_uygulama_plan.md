@@ -1,18 +1,21 @@
 # HYROX Antrenman Planlayıcı — 4 Katmanlı Mimari & Backend Uygulama Planı
 
-Bu doküman, tasarlanan **29 ekranlık (22 Masaüstü, 7 Mobil)** uygulamanın üretim ortamına taşınması için **4 katmanlı mimari planını**, **GitHub depo yapısını** ve **Prisma + Node.js/Fastify + WebSocket + Spotify** başlangıç kodlarını özetler.
+Bu doküman, tasarlanan **24 ekranlık (17 Masaüstü, 7 Mobil)** uygulamanın üretim ortamına taşınması için **4 katmanlı mimari planını**, **Web (`Next.js + TypeScript + Tailwind`) + iOS (`SwiftUI`) + Bağımsız Backend (`Fastify + WebSocket + Prisma`)** hedef yapısını ve hazır başlangıç kodlarını özetler.
 
 ---
 
 ## 1. 4 Katmanlı Uygulama Planı
 
-### Katman 1: Tasarım Sistemi & İnteraktif Ön Yüz (Frontend)
-- **Mevcut Durum:** `DESIGN.md`, `tailwind.config.js`, `components/` ve `screens/` altında **29 ekran** ve tüm ekranların üst başlığında ortak **Bildirim Zili** hazır.
+### Katman 1: Tasarım Sistemi & İnteraktif Ön Yüz (Web: Next.js + Tailwind / iOS: SwiftUI)
+- **Hedef İstemci Mimarisi:**
+  - **Web (`web/`):** React + TypeScript + Next.js (App Router) + mevcut `DESIGN.md` & `tailwind.config.js` token'ları.
+  - **iOS (`ios/`):** Native SwiftUI + Swift (Mobil Salon, Hızlı Kayıt, Zamanlayıcı, QR Okutma, Yarış Günü Cep Kartı).
+  - **Mevcut Prototip:** `DESIGN.md`, `tailwind.config.js`, `components/` ve `screens/` altında **24 ekran** ve tüm ekranların üst başlığında ortak **Bildirim Zili** hazır.
 - **Rol Ayrımı:**
-  - **Admin:** `AdminYonetim` (Kayıtlı kullanıcı rolü değiştirme, N:N ilişki izleme, tüm ekranlara duyuru yayını).
-  - **Antrenör:** `AntrenorPaneli`, `AntrenorCanliKonsol`, `SinifGrupYonetimi` (sınıf kurma + WhatsApp davet), `YoklamaTelafi`, `FormVideoGeriBildirim`, `BildirimKurallari`, `KulupOzetRaporu`.
-  - **Öğrenci Self-Servis:** `HyroxPlanner`, `YarisTakvimiTaper`, `SablonKutuphanesi`, `HaftalikTakvim`, `BildirimMerkezi`, `DersDisiHizliKayit`, `SporcuProfili`, `PerformansAnalitigi`, `YarisSimulasyonu`, `DoublesPartner`, `YarisGunuKarti`, `HyroxKuralKitabi`.
-  - **Ortak Salon, Giriş & N:N Bağlantı:** `GirisEkrani` (ilk Google girişinde rol seçimi), `SporcuAntrenorEslesme`, `MobilQRKodOkut` (QR göster/okut + WhatsApp davet), `CanliSalonTV`, `EgzersizZamanlayici` (Masaüstü/Mobil), `MobilSalonEkrani`.
+  - **Admin:** `AdminYonetim` (Kayıtlı kullanıcı rolü değiştirme `ATHLETE | COACH | BOTH`, N:N ilişki izleme, tüm ekranlara duyuru yayını).
+  - **Antrenör:** `AntrenorPaneli`, `SinifGrupYonetimi` (sınıf kurma + WhatsApp davet), `YoklamaTelafi` (Otomatik Telafi & Sessiz Saatler dahil), `FormVideoGeriBildirim`, `HyroxPlanner`, `SablonKutuphanesi`.
+  - **Öğrenci Self-Servis:** `HyroxPlanner`, `YarisTakvimiTaper`, `SablonKutuphanesi`, `HaftalikTakvim`, `BildirimMerkezi`, `DersDisiHizliKayit`, `PerformansAnalitigi` (Sporcu PR & RPE Arşivi dahil), `YarisSimulasyonu`, `DoublesPartner`, `YarisGunuKarti`, `HyroxKuralKitabi`.
+  - **Ortak Salon, Giriş & N:N Bağlantı:** `GirisEkrani` (ilk Google girişinde rol seçimi), `SporcuAntrenorEslesme`, `MobilQRKodOkut` (QR göster/okut + WhatsApp davet), `EgzersizZamanlayici` (Masaüstü/Mobil), `MobilSalonEkrani` (4'lü hızlı gezinme ızgarası).
 
 ### Katman 2: Gerçek Zamanlı Senkronizasyon (WebSocket / SSE)
 - `WS /ws/live-class/:liveClassId` kanalı üzerinden:

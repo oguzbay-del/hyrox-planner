@@ -87,3 +87,32 @@ Bu doküman, bir yazılım ajanının (**Claude / Codex / Cursor / Copilot**) pr
 - `predictedFinishSec = (8 * 1000mRunPaceSec) + sum(8 * stationTargetSec) + roxzoneTotalSec`
 - `efficiencyScore = clamp(0, 100, Math.round((benchmarkTargetSec / actualBestTimeSec) * 100))`
 - En düşük `efficiencyScore` değerine sahip 2 istasyon `isWeakPoint = true` olarak işaretlenir ve `AntrenorPaneli` + `PerformansAnalitigi` ekranlarında kırmızı uyarı ile gösterilir.
+
+---
+
+## 6. Centr-Modeli Sıfır Sensörlü Akış, Ekipman İkame Motoru & Deterministik Oynatıcı FSM
+
+### A. 60 Saniyelik 4 Adımlı Onboarding (`GirisEkrani.html`)
+- **Adım 1 (Hedef & Tarih):** `First Timer (12H Starter)`, `Open Target (Sub 1:25)`, `Pro Prep (Sub 1:10)`, `Engine Builder` seçilir; yarış tarihi girilirse haftalık geri sayım otomatik hesaplanır.
+- **Adım 2 (Haftalık Gün & Tempo):** `3 / 4 / 5 / 6` gün ve 5K tahmini tempo girilir.
+- **Adım 3 (Ekipman Envanteri & İkame Kuralı):** `SkiErg`, `RowErg`, `Sled Push/Pull`, `Wall Ball & Sandbag/KB` işaretlenir. Eksik işaretlenen her ekipman için varsayılan ikame kuralı atanır:
+  - `SkiErg Yok` → `Band Pull-Down / Slam Ball`
+  - `RowErg Yok` → `Shuttle Run / Burpee`
+  - `Sled Push/Pull Yok` → `Ağır Dumbbell Yürüyüşü / Bant İtişi`
+  - `Wall Ball / Sandbag Yok` → `Dumbbell Thruster & Lunge`
+- **Adım 4 (Ses & Ekran Tercihi):** Sesli koçluk (T-10, T-3,2,1, T=0), Audio Ducking ve Büyük Ekran Yansıtma tercihi `hyrox_onboarding_v1` olarak yerel diske (offline-first) kaydedilir.
+
+### B. Deterministik Antrenman Oynatıcısı Durum Makinesi (FSM) (`EgzersizZamanlayici.html`, `EgzersizZamanlayiciMobil.html`)
+- **7 Durum:** `IDLE` → `WARMUP` → `RUNNING` → `STATION` → `REST` ↔ `PAUSED` → `COMPLETED`
+- **Zaman Kaymasız Monotonik Saat (Drift-Free Monotonic Clock):**
+  - Tick tabanlı (`counter += 1`) sayım yasaktır.
+  - Her blok başlangıcında `performance.now()` referans alınır: `Geçen Süre = (Şu Anki Sistem Zamanı - Blok Başlangıç Zamanı) - Blok İçi Duraklatma Süresi`.
+  - `visibilitychange` dinleyicisi ile ekran kilitlenip geri açıldığında sayaç gerçek zamanla milisaniye hassasiyetinde eşleşir; `navigator.wakeLock` ile ekran uyanık tutulur.
+- **Hibrit Blok Zamanlama:**
+  - `TARGET_DRIVEN` (1000m Koşu, 50m Sled, 100 Wall Ball): `00:00`'dan yukarı sayar; çift dokunuş hatasını önlemek için `COMPLETE_BLOCK` ("Sonraki Blok →") butonunda **1.5 saniyelik debounce/cooldown** uygulanır; hedef süre aşılırsa sayaç durmaz, uyarı tonuna döner.
+  - `TIME_DRIVEN` (Isınma, Dinlenme, EMOM, AMRAP): Geri sayar ve `00:00` olduğunda otomatik `TIMER_EXPIRED` tetikler.
+- **Duraklatma (`PAUSED`) Yan Etkileri:** `previousState` ve `pauseStartTimestamp` saklanır; devam edildiğinde `totalPausedDuration += (now - pauseStartTimestamp)` hesaplanır. `SKIP_CURRENT_BLOCK` (`skipped: true`) ve `FINISH_EARLY` desteklenir.
+- **Audio Ducking & Kritik Sesli Uyarılar:**
+  - `T-10 sn`: `"10 saniye. Sıradaki istasyon: ..."` (TTS / `speechSynthesis`)
+  - `T-3, 2, 1 sn`: Yüksek frekanslı (`1200 Hz`) akustik bip tonu
+  - `T=0`: Başlangıç komutu ve teknik ipucu

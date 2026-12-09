@@ -12,10 +12,14 @@ globalThis.tailwind.config = {
       colors: {
         'signal-yellow': '#FFD100',
         'on-signal-yellow': '#1F1B10',
-        'wayfinding-green': '#0E7A45',
+        'wayfinding-green': '#286044',
         'on-wayfinding-green': '#FFFFFF',
         'wayfinding-amber': '#A15C07',
         'on-wayfinding-amber': '#FFFFFF',
+        'switch-off': '#666666',
+        'switch-on': '#286044',
+        'switch-thumb': '#FFFFFF',
+        'switch-disabled': '#AAAAAA',
         'light-primary': '#725C00',
         'light-on-primary': '#FFFFFF',
         'light-primary-container': '#FFD100',
@@ -126,14 +130,17 @@ globalThis.tailwind.config = {
       transitionDuration: {
         'state-change': '100ms',
         'surface-enter': '220ms',
+        'reduced-motion': '0ms',
       },
       transitionDelay: {
         'state-change': '0ms',
         'surface-enter': '0ms',
+        'reduced-motion': '0ms',
       },
       transitionTimingFunction: {
         'state-change': 'ease-out',
         'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'reduced-motion': 'linear',
       },
     },
   },
@@ -155,6 +162,584 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       vertical-align: middle;
     }
   </style>
+  <script>(function () {
+  const NAV_ITEMS = [
+    { id: 'HyroxPlanner.html', label: 'Planlayıcı', href: '../hyrox-planner/HyroxPlanner.html', section: 'Öğrenci Akışı' },
+    { id: 'HaftalikTakvim.html', label: 'Takvim', href: '../weekly-calendar/HaftalikTakvim.html', section: 'Öğrenci Akışı' },
+    { id: 'EgzersizZamanlayici.html', label: 'Zamanlayıcı', href: '../workout-timer/EgzersizZamanlayici.html', section: 'Öğrenci Akışı' },
+    { id: 'YarisSimulasyonu.html', label: 'Yarış Sim.', href: '../race-simulation/YarisSimulasyonu.html', section: 'Yarış & Analitik' },
+    { id: 'PerformansAnalitigi.html', label: 'Analitik', href: '../analytics-progress/PerformansAnalitigi.html', section: 'Yarış & Analitik' },
+    { id: 'HyroxKuralKitabi.html', label: 'Kural Kitabı', href: '../rulebook-standards/HyroxKuralKitabi.html', section: 'Yarış & Analitik' },
+    { id: 'AntrenorPaneli.html', label: 'Antrenör', href: '../coach-dashboard/AntrenorPaneli.html', section: 'Antrenör & Salon' }
+  ];
+
+  const PAGE_HELP = {
+    'GirisEkrani.html': {
+      section: 'Öğrenci Günlük Akışı',
+      title: 'Google ile Giriş & Hesap Doğrulama',
+      summary: 'Sporcu, antrenör veya kulüp yöneticisi olarak Google hesabınla güvenli oturum açmanı sağlar.',
+      actions: [
+        'Rolünü (Sporcu, Antrenör veya Admin) seçerek tek tıkla giriş yap.',
+        'Google Takvim ve giyilebilir cihaz senkronizasyonu için izinleri yönet.',
+        'Giriş sonrası doğrudan kendi rolüne uygun ana ekrana yönlendirilirsin.'
+      ],
+      links: [
+        { label: 'Planlayıcıya Geç', href: '../hyrox-planner/HyroxPlanner.html' },
+        { label: 'Antrenör Paneli', href: '../coach-dashboard/AntrenorPaneli.html' }
+      ]
+    },
+    'HyroxPlanner.html': {
+      section: 'Öğrenci Günlük Akışı',
+      title: 'HYROX Antrenman Planlayıcı',
+      summary: 'Seviyene, yarış kategorine ve hedef tarihine göre 12 haftalık kişisel HYROX antrenman programını oluşturur.',
+      actions: [
+        'Bölüm, seviye ve ekipman erişimini seçerek haftalık planı anında hesapla.',
+        'İstasyon ağırlıklarını ve koşu tempolarını kendi PR değerlerine göre uyarla.',
+        'Oluşturduğun programı Takvim veya Zamanlayıcı ekranına tek tıkla aktar.'
+      ],
+      links: [
+        { label: 'Haftalık Takvim', href: '../weekly-calendar/HaftalikTakvim.html' },
+        { label: 'Zamanlayıcı', href: '../workout-timer/EgzersizZamanlayici.html' }
+      ]
+    },
+    'HaftalikTakvim.html': {
+      section: 'Öğrenci Günlük Akışı',
+      title: 'Haftalık Antrenman Takvimi',
+      summary: '12 haftalık programdaki günlük seansları, faz geçişlerini ve tamamlanan antrenmanları takvim üzerinde yönetir.',
+      actions: [
+        'Hafta ve gün seçerek o günün koşu + istasyon içeriğini görüntüle.',
+        'Tamamlanan seansları işaretle ve haftalık yük uyumunu takip et.',
+        'Seçili günü doğrudan Egzersiz Zamanlayıcı ile başlat.'
+      ],
+      links: [
+        { label: 'Planlayıcı', href: '../hyrox-planner/HyroxPlanner.html' },
+        { label: 'Zamanlayıcı', href: '../workout-timer/EgzersizZamanlayici.html' }
+      ]
+    },
+    'EgzersizZamanlayici.html': {
+      section: 'Öğrenci Günlük Akışı',
+      title: 'Egzersiz Zamanlayıcı',
+      summary: 'Salon ve bireysel antrenmanlar için For Time, AMRAP, EMOM ve Tabata modlarında canlı kronometre ve tur takibi sunar.',
+      actions: [
+        'Üstten seansını (A, B, C, D veya Manuel) ve zamanlayıcı modunu seç.',
+        'Ekipman yoksa "Ekipman Yok → İkame Et" ile alternatif istasyona geç.',
+        'Antrenman sonunda RPE puanını girip seansı tamamlayarak kaydını sakla.'
+      ],
+      links: [
+        { label: 'Haftalık Takvim', href: '../weekly-calendar/HaftalikTakvim.html' },
+        { label: 'Kural Kitabı', href: '../rulebook-standards/HyroxKuralKitabi.html' }
+      ]
+    },
+    'EgzersizZamanlayiciMobil.html': {
+      section: 'Öğrenci Günlük Akışı',
+      title: 'Egzersiz Zamanlayıcı (Mobil)',
+      summary: 'Telefon ekranı için sadeleştirilmiş büyük sayaçlı salon kronometresi ve hızlı tur kayıt aracıdır.',
+      actions: [
+        'Tek elle başlat/duraklat ve tur geçişlerini kaydet.',
+        'Eksik ekipman varsa anında alternatif istasyon önerisi al.',
+        'Seans bitiminde RPE ve toplam süreyi tek dokunuşla kaydet.'
+      ],
+      links: [
+        { label: 'Mobil Salon Companion', href: '../mobile-companion/MobilSalonEkrani.html' }
+      ]
+    },
+    'MobilSalonEkrani.html': {
+      section: 'Öğrenci Günlük Akışı',
+      title: 'Mobil Salon Companion',
+      summary: 'Salondaki akışa cep telefonundan eşlik etmeni, Spotify/sesli komut ve hızlı ders seçimini yönetmeni sağlar.',
+      actions: [
+        'Antrenör hızlı seçiminden günün dersini ve istasyon sırasını aç.',
+        'Canlı salon TV panosuyla eşzamanlı süreyi ve sıradaki bloğu gör.',
+        'Ders dışı hızlı kayıt veya QR okutma ekranına tek dokunuşla geç.'
+      ],
+      links: [
+        { label: 'Ders Dışı Hızlı Kayıt', href: '../quick-log/DersDisiHizliKayit.html' },
+        { label: 'Mobil Zamanlayıcı', href: '../workout-timer-mobile/EgzersizZamanlayiciMobil.html' }
+      ]
+    },
+    'DersDisiHizliKayit.html': {
+      section: 'Öğrenci Günlük Akışı',
+      title: 'Ders Dışı Hızlı Kayıt',
+      summary: 'Kulüp dersi dışında yaptığın koşu, ergometre veya bireysel istasyon çalışmalarını 30 saniyede günlüğüne ekler.',
+      actions: [
+        'Aktivite türünü, süreyi ve algılanan zorluk (RPE) seviyesini seç.',
+        'Varsa giyilebilir cihaz veya kalp atış özeti notunu ekle.',
+        'Kaydedilen antrenman haftalık yük analizine otomatik dahil edilir.'
+      ],
+      links: [
+        { label: 'Performans Analitiği', href: '../analytics-progress/PerformansAnalitigi.html' }
+      ]
+    },
+    'YarisSimulasyonu.html': {
+      section: 'Yarış & Analitik',
+      title: 'Yarış Simülasyonu & Split Kaydedici',
+      summary: '8 × 1000m koşu ve 8 HYROX istasyonunun tamamını veya yarı simülasyonunu bölüm süreleriyle ölçer.',
+      actions: [
+        'Tam yarış veya yarı simülasyon formatını seçerek split sayacını başlat.',
+        'Her Roxzone geçişinde süreyi kaydedip hedef tempoyla farkını gör.',
+        'Simülasyon sonunda tahmini resmi yarış bitiş süreni hesapla.'
+      ],
+      links: [
+        { label: 'Performans Analitiği', href: '../analytics-progress/PerformansAnalitigi.html' },
+        { label: 'Kural Kitabı', href: '../rulebook-standards/HyroxKuralKitabi.html' }
+      ]
+    },
+    'YarisSimulasyonuMobil.html': {
+      section: 'Yarış & Analitik',
+      title: 'Yarış Simülasyonu (Mobil)',
+      summary: 'Saha kenarında veya koşu bandında her 1 km + istasyon geçişini tek dokunuşla split olarak kaydeder.',
+      actions: [
+        'Sıradaki istasyon ve hedef ağırlığı görerek geçiş yap.',
+        'Roxzone sürelerini ayrı ölçerek zaman kaybını tespit et.'
+      ],
+      links: [
+        { label: 'Yarış Günü Cep Kartı', href: '../race-day-card/YarisGunuKarti.html' }
+      ]
+    },
+    'PerformansAnalitigi.html': {
+      section: 'Yarış & Analitik',
+      title: 'Performans & İlerleme Analitiği',
+      summary: 'Koşu tempolarını, istasyon PR gelişimini, ACWR yük dengesini ve yarışa hazırlık skorunu görselleştirir.',
+      actions: [
+        'Haftalık antrenman uyumu ve nabız/RPE trendlerini incele.',
+        'En yavaş olduğun istasyonları görüp geliştirme önerilerini uygula.',
+        'Tüm kişisel rekorlarını (PR) tek ekrandan takip et.'
+      ],
+      links: [
+        { label: 'Yarış Simülasyonu', href: '../race-simulation/YarisSimulasyonu.html' },
+        { label: 'Sporcu Profili', href: '../athlete-profile/SporcuProfili.html' }
+      ]
+    },
+    'SporcuProfili.html': {
+      section: 'Yarış & Analitik',
+      title: 'Sporcu Profili & PR Kartı',
+      summary: 'Kişisel yarış kategorini, aktif hedef yarışını, tüm istasyon rekorlarını ve bağlı cihazlarını yönetir.',
+      actions: [
+        'Division, hedef süre ve ekipman tercihlerini güncelle.',
+        'Bağlı giyilebilir cihaz ve antrenör eşleşme durumunu kontrol et.'
+      ],
+      links: [
+        { label: 'Performans Analitiği', href: '../analytics-progress/PerformansAnalitigi.html' }
+      ]
+    },
+    'YarisTakvimiTaper.html': {
+      section: 'Yarış & Analitik',
+      title: 'Resmi Yarış Takvimi & Taper Planlayıcı',
+      summary: 'Yaklaşan resmi HYROX yarışlarını listeler ve seçtiğin yarış tarihine göre son 2 haftalık taper (dinlenme/pik) planını ayarlar.',
+      actions: [
+        'Hedef yarışını seçerek geri sayımı ve taper başlangıç tarihini belirle.',
+        'Yarış haftası hacim düşüşü ve karbonhidrat/uyku hatırlatmalarını gör.'
+      ],
+      links: [
+        { label: 'Yarış Günü Cep Kartı', href: '../race-day-card/YarisGunuKarti.html' },
+        { label: 'Planlayıcı', href: '../hyrox-planner/HyroxPlanner.html' }
+      ]
+    },
+    'YarisGunuKarti.html': {
+      section: 'Yarış & Analitik',
+      title: 'Yarış Günü Cep Kartı',
+      summary: 'Yarış sabahı dalga saati, Roxzone numarası, hedef split süreleri ve istasyon ağırlıklarını tek bakışta sunar.',
+      actions: [
+        'Isınma zamanını ve çıkış saatini kontrol et.',
+        'Her istasyon için hedef süre ve kural hatırlatmasını hızlıca gözden geçir.'
+      ],
+      links: [
+        { label: 'Kural Kitabı (Mobil)', href: '../rulebook-standards-mobile/HyroxKuralKitabiMobil.html' }
+      ]
+    },
+    'DoublesPartner.html': {
+      section: 'Yarış & Analitik',
+      title: 'Doubles Partner Koordinasyon',
+      summary: 'HYROX Doubles kategorisinde partnerinle istasyon paylaşımını, tekrar dağılımını ve ortak hedef tempoyu planlar.',
+      actions: [
+        '8 istasyonun her birinde kimin başlayacağını ve değişim stratejisini belirle.',
+        'Partnerlerin bireysel güçlerine göre tahmini toplam yarış süresini hesapla.'
+      ],
+      links: [
+        { label: 'Yarış Simülasyonu', href: '../race-simulation/YarisSimulasyonu.html' }
+      ]
+    },
+    'HyroxKuralKitabi.html': {
+      section: 'Yarış & Analitik',
+      title: 'HYROX Kural Kitabı & Ağırlık Standartları',
+      summary: '2026/2027 sezonu resmi HYROX kategori ağırlıklarını, istasyon mesafelerini ve zaman cezası kurallarını listeler.',
+      actions: [
+        'Men Open, Women Open, Pro veya Doubles kategorisini seçerek ağırlıkları filtrele.',
+        '8 istasyonun resmi mesafe, tekrar ve hedef yükseklik standartlarını incele.',
+        'Sağ panelden no-rep ve eksik tur cezalarının yarış süresine etkisini gör.'
+      ],
+      links: [
+        { label: 'Yarış Simülasyonunda Dene', href: '../race-simulation/YarisSimulasyonu.html' },
+        { label: 'Zamanlayıcıya Dön', href: '../workout-timer/EgzersizZamanlayici.html' }
+      ]
+    },
+    'HyroxKuralKitabiMobil.html': {
+      section: 'Yarış & Analitik',
+      title: 'HYROX Kural Kitabı (Mobil)',
+      summary: 'Yarış alanında veya salonda kategori ağırlıklarını ve no-rep kurallarını telefondan hızlıca kontrol etmeni sağlar.',
+      actions: [
+        'Kategorini seçip tüm istasyon ağırlıklarını tek ekranda gör.',
+        'Hareket standardı ve ceza kurallarını anında kontrol et.'
+      ],
+      links: [
+        { label: 'Yarış Günü Cep Kartı', href: '../race-day-card/YarisGunuKarti.html' }
+      ]
+    },
+    'BildirimMerkezi.html': {
+      section: 'Yarış & Analitik',
+      title: 'Öğrenci Bildirim & Ödev Merkezi',
+      summary: 'Antrenörünün gönderdiği form geri bildirimlerini, telafi derslerini, yeni program ödevlerini ve yarış uyarılarını toplar.',
+      actions: [
+        'Okunmamış antrenör notlarını ve ödevleri incele.',
+        'Bildirim içindeki bağlantıyla doğrudan ilgili antrenmana veya videoya geç.'
+      ],
+      links: [
+        { label: 'Haftalık Takvim', href: '../weekly-calendar/HaftalikTakvim.html' }
+      ]
+    },
+    'AntrenorPaneli.html': {
+      section: 'Antrenör & Salon',
+      title: 'Antrenör Yönetim Paneli',
+      summary: 'Tüm sporcularının haftalık uyumunu, riskli yük durumlarını, yaklaşan dersleri ve bekleyen geri bildirimleri yönetir.',
+      actions: [
+        'Sporcu listesini tarayıp düşük uyumlu veya yüksek yorgunluklu kişileri gör.',
+        'Ders Tasarlayıcı, Canlı Konsol ve Yoklama ekranlarına tek tıkla geç.'
+      ],
+      links: [
+        { label: 'Ders & TV Tasarlayıcı', href: '../coach-workout-designer/AntrenorDersTasarlayici.html' },
+        { label: 'Canlı Salon Konsolu', href: '../coach-live-console/AntrenorCanliKonsol.html' }
+      ]
+    },
+    'AntrenorDersTasarlayici.html': {
+      section: 'Antrenör & Salon',
+      title: 'Antrenör Ders & TV Posteri Tasarlayıcı',
+      summary: 'Grup dersleri için klasörlü antrenman blokları oluşturur ve Canlı Salon TV panosunu anında günceller.',
+      actions: [
+        '12 haftalık şablonlardan veya sıfırdan istasyon bloklarını düzenle.',
+        'Ekipman kapasitesine göre ikame istasyon kurallarını tanımla.',
+        'Tasarladığın dersi tek tıkla Canlı Salon TV ekranına yayınla.'
+      ],
+      links: [
+        { label: 'Canlı Salon TV', href: '../live-tv-board/CanliSalonTV.html' },
+        { label: 'Şablon Kütüphanesi', href: '../template-library/SablonKutuphanesi.html' }
+      ]
+    },
+    'CanliSalonTV.html': {
+      section: 'Antrenör & Salon',
+      title: 'Canlı Salon TV & Statik Poster',
+      summary: 'Salon ekranında sporcuların uzaktan rahatça okuyabileceği dev kronometre, istasyon rotasyonu ve nabız/tempo rehberini gösterir.',
+      actions: [
+        'Büyük ekran modunda aktif turu, kalan süreyi ve sıradaki istasyonu yansıt.',
+        'İstasyon değişikliği veya statik WOD posteri görünümü arasında geçiş yap.'
+      ],
+      links: [
+        { label: 'Antrenör Canlı Konsolu', href: '../coach-live-console/AntrenorCanliKonsol.html' }
+      ]
+    },
+    'AntrenorCanliKonsol.html': {
+      section: 'Antrenör & Salon',
+      title: 'Antrenör Canlı Ders Konsolu',
+      summary: 'Ders sırasında sahadan kronometreyi, müzik/Spotify akışını, istasyon rotasyonunu ve TV panosunu uzaktan kumanda eder.',
+      actions: [
+        'Isınma, istasyon blokları ve soğuma adımlarını tek dokunuşla yönet.',
+        'TV panosu ve sporcu mobil ekranlarını eşzamanlı olarak ileri al.'
+      ],
+      links: [
+        { label: 'Canlı Salon TV', href: '../live-tv-board/CanliSalonTV.html' },
+        { label: 'Yoklama & Telafi', href: '../attendance-makeup/YoklamaTelafi.html' }
+      ]
+    },
+    'SablonKutuphanesi.html': {
+      section: 'Antrenör & Salon',
+      title: 'HYROX Şablon & Ödev Kütüphanesi',
+      summary: 'Hazır HYROX ders şablonlarını, Compromised Running setlerini ve ödev paketlerini saklayıp gruplara atamanı sağlar.',
+      actions: [
+        'Seviye veya odak istasyonuna göre hazır şablon ara.',
+        'Seçtiğin şablonu Ders Tasarlayıcıya yükle veya doğrudan sporcuya ödev olarak gönder.'
+      ],
+      links: [
+        { label: 'Ders Tasarlayıcı', href: '../coach-workout-designer/AntrenorDersTasarlayici.html' }
+      ]
+    },
+    'FormVideoGeriBildirim.html': {
+      section: 'Antrenör & Salon',
+      title: 'İstasyon Form & Video Geri Bildirim',
+      summary: 'Sporcuların yüklediği Wall Ball, Sled Push veya Sandbag Lunge videolarını zaman damgalı teknik notlarla değerlendirir.',
+      actions: [
+        'İstasyon videosunu inceleyip saniye bazlı form düzeltme notu ekle.',
+        'Onaylanan veya düzeltme gereken tekniği sporcuya bildirim olarak ilet.'
+      ],
+      links: [
+        { label: 'Antrenör Paneli', href: '../coach-dashboard/AntrenorPaneli.html' }
+      ]
+    },
+    'YoklamaTelafi.html': {
+      section: 'Antrenör & Salon',
+      title: 'Ders Yoklama & Telafi Atama',
+      summary: 'Salon derslerinin yoklamasını alır ve derse katılamayan sporculara otomatik veya manuel telafi antrenmanı atar.',
+      actions: [
+        'Gelen, geç kalan ve gelmeyen sporcuları tek tıkla işaretle.',
+        'Katılamayan sporculara eşdeğer bireysel telafi seansı gönder.'
+      ],
+      links: [
+        { label: 'Sınıf & Grup Yönetimi', href: '../group-management/SinifGrupYonetimi.html' }
+      ]
+    },
+    'KulupOzetRaporu.html': {
+      section: 'Antrenör & Salon',
+      title: 'Kulüp Özet Raporu',
+      summary: 'Kulüp genelindeki aktif sporcu katılımını, ders doluluk oranlarını ve yarışa hazırlık metriklerini özetler.',
+      actions: [
+        'Haftalık ve aylık ders katılım trendlerini incele.',
+        'Gruplar arası performans ve devamlılık karşılaştırması yap.'
+      ],
+      links: [
+        { label: 'Admin Yönetimi', href: '../admin-management/AdminYonetim.html' }
+      ]
+    },
+    'SinifGrupYonetimi.html': {
+      section: 'Sınıf & Admin Yönetimi',
+      title: 'Sınıf, Grup & Davet Yönetimi',
+      summary: 'Antrenman gruplarını, kontenjanları, sınıf programlarını ve yeni sporcu davet kodlarını yönetir.',
+      actions: [
+        'Yeni sınıf veya seviye grubu oluşturup antrenör ata.',
+        'Davet bağlantısı veya QR kod üretip sporcuları gruba dahil et.'
+      ],
+      links: [
+        { label: 'Sporcu & Antrenör Eşleşme', href: '../coach-athlete-matching/SporcuAntrenorEslesme.html' }
+      ]
+    },
+    'SporcuAntrenorEslesme.html': {
+      section: 'Sınıf & Admin Yönetimi',
+      title: 'Sporcu & Antrenör Arama, Davet & Onay',
+      summary: 'Sporcular ile antrenörlerin birbirini bulmasını, davet göndermesini ve eşleşme taleplerini onaylamasını sağlar.',
+      actions: [
+        'İsim, kod veya uzmanlık alanına göre arama yap.',
+        'Bekleyen davet ve eşleşme isteklerini onayla veya reddet.'
+      ],
+      links: [
+        { label: 'Mobil QR Kod Okut', href: '../qr-connect-mobile/MobilQRKodOkut.html' }
+      ]
+    },
+    'MobilQRKodOkut.html': {
+      section: 'Sınıf & Admin Yönetimi',
+      title: 'Mobil QR Oluştur, Okut & Davet',
+      summary: 'Salonda yan yana iken QR kod okutarak sporcu-antrenör bağlantısını veya sınıf kaydını saniyeler içinde tamamlar.',
+      actions: [
+        'Kendi kişisel davet QR kodunu göster veya karşı tarafın kodunu okut.',
+        'Anında onaylanan eşleşmeyle program paylaşımını başlat.'
+      ],
+      links: [
+        { label: 'Sporcu & Antrenör Eşleşme', href: '../coach-athlete-matching/SporcuAntrenorEslesme.html' }
+      ]
+    },
+    'AdminYonetim.html': {
+      section: 'Sınıf & Admin Yönetimi',
+      title: 'Admin — Kullanıcı, Antrenör & İlişki Yönetimi',
+      summary: 'Tüm kulüp kullanıcılarını, antrenör yetkilerini, sporcu-antrenör ilişkilerini ve bildirim kurallarını merkezi olarak yönetir.',
+      actions: [
+        'Yeni kullanıcı veya antrenör hesabı tanımla, rol yetkilerini düzenle.',
+        'Kurumsal ilişkileri ve sistem bildirim kurallarını denetle.'
+      ],
+      links: [
+        { label: 'Bildirim Kuralları', href: '../notification-rules/BildirimKurallari.html' },
+        { label: 'Kulüp Özet Raporu', href: '../club-report/KulupOzetRaporu.html' }
+      ]
+    },
+    'BildirimKurallari.html': {
+      section: 'Sınıf & Admin Yönetimi',
+      title: 'Bildirim Kuralları',
+      summary: 'Otomatik ders hatırlatmaları, yoklama telafi bildirimleri ve antrenör uyarı tetikleyicilerini yapılandırır.',
+      actions: [
+        'Hangi olaylarda push/e-posta bildirimi gideceğini aç veya kapat.',
+        'Yarış haftası ve yüksek yük uyarı eşiklerini belirle.'
+      ],
+      links: [
+        { label: 'Admin Yönetimi', href: '../admin-management/AdminYonetim.html' }
+      ]
+    }
+  };
+
+  function getCurrentFile() {
+    const parts = (window.location.pathname || '').split('/');
+    return parts[parts.length - 1] || 'HyroxPlanner.html';
+  }
+
+  function buildHelpButtonHtml() {
+    return (
+      '<button type="button" id="btn-page-help" aria-expanded="false" aria-controls="page-help-modal" aria-label="Bu Sayfa Ne Yapar?" title="Bu Sayfa Ne Yapar?" ' +
+        'class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-dark-surface-container-high hover:bg-signal-yellow hover:text-on-signal-yellow border border-dark-outline-variant text-signal-yellow transition-colors focus:outline-none focus:ring-2 focus:ring-signal-yellow shrink-0">' +
+        '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>' +
+      '</button>'
+    );
+  }
+
+  function enhanceNav(currentFile, helpInfo) {
+    const nav = document.querySelector('header nav[aria-label="Ana Uygulama Menüsü"]');
+    if (nav) {
+      nav.innerHTML = NAV_ITEMS.map(function (item) {
+        const isActive = item.id === currentFile;
+        if (isActive) {
+          return (
+            '<a href="' + item.href + '" aria-current="page" class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded font-label text-label-sm bg-signal-yellow text-on-signal-yellow ring-2 ring-signal-yellow/60 shadow-sm">' +
+              '<span class="w-1.5 h-1.5 rounded-full bg-on-signal-yellow" aria-hidden="true"></span>' +
+              '<span>' + item.label + '</span>' +
+            '</a>'
+          );
+        }
+        return (
+          '<a href="' + item.href + '" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-inverse-on-surface hover:bg-dark-surface-container-high transition-colors">' +
+            item.label +
+          '</a>'
+        );
+      }).join('');
+
+      if (!document.getElementById('wayfinding-breadcrumb-bar')) {
+        const bar = document.createElement('div');
+        bar.id = 'wayfinding-breadcrumb-bar';
+        bar.className = 'flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface';
+        bar.innerHTML =
+          '<div class="flex flex-wrap items-center gap-gutter-xs font-label text-label-sm">' +
+            '<span class="px-gutter-xs py-0.5 rounded-sm bg-wayfinding-green text-white uppercase tracking-wider text-[11px]">KONUM</span>' +
+            '<span class="text-dark-on-surface-variant">' + helpInfo.section + '</span>' +
+            '<span class="text-dark-outline" aria-hidden="true">›</span>' +
+            '<span class="text-signal-yellow font-semibold">' + helpInfo.title + '</span>' +
+          '</div>' +
+          buildHelpButtonHtml();
+        nav.insertAdjacentElement('afterend', bar);
+      }
+      return;
+    }
+
+    // Fallback for screens without the desktop top nav (mobile, TV, login, etc.)
+    if (document.getElementById('btn-page-help')) return;
+    const header = document.querySelector('header');
+    if (header) {
+      const container = header.querySelector('.flex.items-center.justify-between') || header.firstElementChild || header;
+      const wrap = document.createElement('div');
+      wrap.className = 'inline-flex items-center gap-2 shrink-0';
+      wrap.innerHTML = buildHelpButtonHtml();
+      container.appendChild(wrap);
+    } else {
+      const floatWrap = document.createElement('div');
+      floatWrap.className = 'fixed top-3 right-3 z-40';
+      floatWrap.innerHTML = buildHelpButtonHtml();
+      document.body.appendChild(floatWrap);
+    }
+  }
+
+  function createHelpModal(helpInfo) {
+    if (document.getElementById('page-help-modal')) return;
+
+    const modal = document.createElement('div');
+    modal.id = 'page-help-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'page-help-title');
+    modal.className = 'fixed inset-0 z-50 hidden items-center justify-center p-gutter-md bg-black/60 backdrop-blur-xs';
+
+    const actionsHtml = helpInfo.actions
+      .map(function (act) {
+        return '<li class="flex items-start gap-2"><span class="material-symbols-outlined text-[18px] text-wayfinding-green mt-0.5 shrink-0" aria-hidden="true">check_circle</span><span>' + act + '</span></li>';
+      })
+      .join('');
+
+    const linksHtml = (helpInfo.links || [])
+      .map(function (lnk) {
+        return '<a href="' + lnk.href + '" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-signal-yellow hover:text-on-signal-yellow font-label text-label-sm text-light-on-surface transition-colors">' + lnk.label + ' <span aria-hidden="true">→</span></a>';
+      })
+      .join('');
+
+    modal.innerHTML =
+      '<div class="w-full max-w-lg rounded-md border border-light-outline bg-light-surface-container-lowest text-light-on-surface shadow-xl overflow-hidden">' +
+        '<div class="bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">' +
+          '<div class="flex items-center gap-gutter-sm">' +
+            '<span class="material-symbols-outlined text-signal-yellow" aria-hidden="true">help</span>' +
+            '<div>' +
+              '<span class="block font-label text-label-sm text-dark-on-surface-variant">' + helpInfo.section + '</span>' +
+              '<h2 id="page-help-title" class="font-headline text-title-lg text-light-inverse-on-surface">' + helpInfo.title + '</h2>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" id="btn-close-page-help" aria-label="Yardımı Kapat" class="p-1 rounded hover:bg-dark-surface-container-high text-light-inverse-on-surface focus:outline-none focus:ring-2 focus:ring-signal-yellow">' +
+            '<span class="material-symbols-outlined" aria-hidden="true">close</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="p-gutter-lg flex flex-col gap-gutter-md">' +
+          '<div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">' +
+            '<span class="block font-label text-label-sm text-light-on-surface-variant uppercase mb-1">Bu sayfa ne yapar?</span>' +
+            '<p class="font-body text-body-md text-light-on-surface">' + helpInfo.summary + '</p>' +
+          '</div>' +
+          '<div>' +
+            '<span class="block font-label text-label-sm text-light-on-surface-variant uppercase mb-2">Buradan neler yapabilirsin?</span>' +
+            '<ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface">' + actionsHtml + '</ul>' +
+          '</div>' +
+          (linksHtml
+            ? '<div class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-xs">' +
+                '<span class="font-label text-label-sm text-light-on-surface-variant">Hızlı Geçiş:</span>' +
+                '<div class="flex flex-wrap gap-gutter-xs">' + linksHtml + '</div>' +
+              '</div>'
+            : '') +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(modal);
+
+    const openBtn = document.getElementById('btn-page-help');
+    const closeBtn = document.getElementById('btn-close-page-help');
+
+    function openModal() {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (openBtn) {
+        openBtn.setAttribute('aria-expanded', 'false');
+        openBtn.focus();
+      }
+    }
+
+    if (openBtn) openBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+  }
+
+  function init() {
+    const currentFile = getCurrentFile();
+    const helpInfo = PAGE_HELP[currentFile] || {
+      section: 'HYROX Schiphol',
+      title: document.title.split('—')[0].trim(),
+      summary: 'Bu ekran HYROX antrenman ve yarış yönetimi akışının bir parçasıdır.',
+      actions: [
+        'Üst menüden diğer bölümlere geçiş yapabilirsin.',
+        'Sağ üstteki bildirim simgesinden antrenör mesajlarını kontrol edebilirsin.'
+      ],
+      links: [
+        { label: 'Planlayıcıya Dön', href: '../hyrox-planner/HyroxPlanner.html' }
+      ]
+    };
+    enhanceNav(currentFile, helpInfo);
+    createHelpModal(helpInfo);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
 </head>
 <body class="bg-light-background text-light-on-background font-body antialiased">
   <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -251,12 +836,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Centered Auth Card -->
     <main class="flex-1 flex items-center justify-center px-gutter-md py-gutter-xl">
       <section class="w-full max-w-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-lg">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTYN1eOeWCkS_OHaOcfGJt2765b4Ag4iVTsSgHvWJHm4lULHYAhzhbulH2BujGvXuEFDrSCTvuBKDux46_U7SYp7LNbph46JCa5v_g3b50wuM84gkhnzhzJBFCtU7jQgmBq4u5vE4oYP1RooI1wPoRhFGKcjWcsM9FJlk9c4IYw_2CbgJoAiLX_w2nD5hM-X1CcntJTJXVqxer-FiVYEhC8c_BkZ5CQ1zKtoMkUktTLEH-rH7JMpU" alt="HYROX Antrenman Salonu" class="w-full h-36 object-cover rounded-md border border-light-outline-variant">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA34vi9KIEDHE51ZQY_s06xRfRBJZGuNC7_nkAaboTN_8pzXHgptik-VV2Eo_tg6Q_vqOGXMSqXGpp4Kwol9uDcuEujZSIVx9xLzB_QColbJ8fnPGG536HjbrgOzdBd5zjJwmxUQf8moTEIKqE7nrUxQgEIM9njnyKZkN1xqB3q9RPmny1AYWR3lGFScWYg0a80wCwWPyKhOg17Ls2HtALFD_4ITaWDjnZifY_NKi1iiOl5hqM2TqY" alt="HYROX Antrenman Salonu" class="w-full h-36 object-cover rounded-md border border-light-outline-variant">
 
-        <!-- Signed-Out View -->
+        <!-- 3-Step Onboarding Wizard Indicator -->
+        <div id="auth-wizard-steps" class="grid grid-cols-3 gap-gutter-xs border-b border-light-outline-variant pb-gutter-md" aria-label="Giriş Sihirbazı Adımları">
+          <button type="button" data-auth-step="1" class="auth-wiz-pill px-gutter-xs py-gutter-xs rounded bg-signal-yellow text-on-signal-yellow font-label text-label-sm text-center">1. Giriş</button>
+          <button type="button" data-auth-step="2" class="auth-wiz-pill px-gutter-xs py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm text-center">2. Rol</button>
+          <button type="button" data-auth-step="3" class="auth-wiz-pill px-gutter-xs py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm text-center">3. Profil</button>
+        </div>
+
+        <!-- Signed-Out View (Step 1) -->
         <div id="view-signed-out" class="flex flex-col gap-gutter-lg">
           <div class="flex flex-col gap-gutter-sm">
-            <span class="self-start px-gutter-sm py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-label text-label-sm uppercase" data-design-text-token="label-sm">SPORCU GİRİŞİ</span>
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-label text-label-sm uppercase" data-design-text-token="label-sm">ADIM 1 • SPORCU GİRİŞİ</span>
             <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
               Antrenman Planına Bağlan
             </h1>
@@ -298,10 +890,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
 
-        <!-- First-Time Role Selection View -->
+        <!-- First-Time Role Selection View (Step 2) -->
         <div id="view-role-select" class="hidden flex flex-col gap-gutter-md">
           <div class="flex items-center justify-between gap-gutter-sm">
-            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-label text-label-sm" data-design-text-token="label-sm">İLK GİRİŞ • ROL SEÇİMİ</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-label text-label-sm" data-design-text-token="label-sm">ADIM 2 • ROL SEÇİMİ</span>
             <span class="font-mono text-mono-sm text-light-on-surface-variant">Google OAuth 2.0</span>
           </div>
 
@@ -342,9 +934,176 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </button>
           </div>
 
-          <button id="btn-confirm-role" type="button" class="w-full py-gutter-sm rounded bg-signal-yellow text-on-signal-yellow font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">
-            Seçili Rol ile Devam Et
-          </button>
+          <div class="flex items-center gap-gutter-sm">
+            <button id="btn-back-to-login" type="button" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm">
+              ← Geri
+            </button>
+            <button id="btn-confirm-role" type="button" class="flex-1 py-gutter-sm rounded bg-signal-yellow text-on-signal-yellow font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">
+              İleri: Atletik Profil →
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: 4-Step 60-Second Centr-Style Onboarding -->
+        <div id="view-athlete-profile" class="hidden flex flex-col gap-gutter-md">
+          <!-- OnboardingProgressBar -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-label text-label-sm">60 SN KURULUM</span>
+              <span id="onboard-step-label" class="font-mono text-mono-sm text-light-on-surface-variant">ADIM 1 / 4</span>
+            </div>
+            <div class="grid grid-cols-4 gap-gutter-xs">
+              <button type="button" data-ob-step="1" class="ob-bar-btn h-2 rounded-full bg-signal-yellow transition-colors" aria-label="Adım 1"></button>
+              <button type="button" data-ob-step="2" class="ob-bar-btn h-2 rounded-full bg-light-surface-container transition-colors" aria-label="Adım 2"></button>
+              <button type="button" data-ob-step="3" class="ob-bar-btn h-2 rounded-full bg-light-surface-container transition-colors" aria-label="Adım 3"></button>
+              <button type="button" data-ob-step="4" class="ob-bar-btn h-2 rounded-full bg-light-surface-container transition-colors" aria-label="Adım 4"></button>
+            </div>
+          </div>
+
+          <!-- Sub-step 1: GoalPresetSelector & Race Date -->
+          <div id="ob-step-1" class="ob-pane flex flex-col gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Hedef &amp; Yarış Tarihi</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Saat veya sensör gerekmez. Hedefini seç, varsa yarış tarihini gir.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-xs" id="goal-preset-grid">
+              <button type="button" data-goal="First Timer (12H Starter)" class="goal-card text-left p-gutter-sm rounded border-2 border-light-inverse-surface bg-light-surface-container-lowest">
+                <span class="font-title text-title-md text-light-on-surface block">İlk HYROX</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">First Timer • Bitirme Odaklı</span>
+              </button>
+              <button type="button" data-goal="Open Target (Sub 1:25)" class="goal-card text-left p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low">
+                <span class="font-title text-title-md text-light-on-surface block">Open Süre Hedefi</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Open Target • Sub 1:25</span>
+              </button>
+              <button type="button" data-goal="Pro Prep (Sub 1:10)" class="goal-card text-left p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low">
+                <span class="font-title text-title-md text-light-on-surface block">Pro Hazırlık</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Pro Prep • Ağır İstasyon</span>
+              </button>
+              <button type="button" data-goal="Engine Builder (Genel)" class="goal-card text-left p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low">
+                <span class="font-title text-title-md text-light-on-surface block">Hibrit Kondisyon</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Engine Builder • 12 Hafta</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Hedef Yarış</span>
+                <select id="onboard-race" class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-sm">
+                  <option value="HYROX Amsterdam">HYROX Amsterdam</option>
+                  <option value="HYROX Londra">HYROX Londra</option>
+                  <option value="HYROX Berlin">HYROX Berlin</option>
+                  <option value="Standart 12H Blok">Tarih Yok (12H Blok)</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Yarış Tarihi (Ops.)</span>
+                <input id="onboard-race-date" type="date" value="2027-03-14" class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-mono text-mono-sm">
+              </label>
+            </div>
+          </div>
+
+          <!-- Sub-step 2: Weekly Days & 5K Pace -->
+          <div id="ob-step-2" class="ob-pane hidden flex flex-col gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Haftalık Gün &amp; Tempo Seviyesi</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Haftada kaç gün antrenman yapabilirsin? 5K tempon hız bölgelerini belirler.</p>
+            </div>
+            <div class="grid grid-cols-4 gap-gutter-xs" id="days-preset-grid">
+              <button type="button" data-days="3" class="days-btn py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md">3 Gün</button>
+              <button type="button" data-days="4" class="days-btn py-gutter-sm rounded bg-signal-yellow text-on-signal-yellow font-mono text-mono-md">4 Gün</button>
+              <button type="button" data-days="5" class="days-btn py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md">5 Gün</button>
+              <button type="button" data-days="6" class="days-btn py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md">6 Gün</button>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Kategori</span>
+                <select id="onboard-cat" class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-sm">
+                  <option value="Open Erkek" selected>Open Erkek</option>
+                  <option value="Open Kadın">Open Kadın</option>
+                  <option value="Pro Erkek">Pro Erkek</option>
+                  <option value="Pro Kadın">Pro Kadın</option>
+                  <option value="Doubles">Doubles</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant uppercase">5K Tahmini Tempo</span>
+                <input id="onboard-pace" type="text" value="04:45 /km" class="rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-mono text-mono-sm">
+              </label>
+            </div>
+          </div>
+
+          <!-- Sub-step 3: EquipmentToggleGrid -->
+          <div id="ob-step-3" class="ob-pane hidden flex flex-col gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Salon Ekipman Envanteri</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Erişemediğin ekipmanları kapat; otomatik ikame kuralı anında atanır.</p>
+            </div>
+            <div id="equipment-toggle-grid" class="flex flex-col gap-gutter-xs">
+              <label class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-sm cursor-pointer">
+                <div>
+                  <span class="font-title text-title-md text-light-on-surface block">SkiErg</span>
+                  <span class="equip-swap-hint hidden font-mono text-mono-sm text-wayfinding-amber">İkame → Band Pull-Down / Slam Ball</span>
+                </div>
+                <input type="checkbox" checked data-equip="SkiErg" class="equip-chk rounded text-wayfinding-green focus:ring-signal-yellow">
+              </label>
+              <label class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-sm cursor-pointer">
+                <div>
+                  <span class="font-title text-title-md text-light-on-surface block">RowErg</span>
+                  <span class="equip-swap-hint hidden font-mono text-mono-sm text-wayfinding-amber">İkame → Shuttle Run / Burpee</span>
+                </div>
+                <input type="checkbox" checked data-equip="RowErg" class="equip-chk rounded text-wayfinding-green focus:ring-signal-yellow">
+              </label>
+              <label class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-sm cursor-pointer">
+                <div>
+                  <span class="font-title text-title-md text-light-on-surface block">Sled Push &amp; Pull</span>
+                  <span class="equip-swap-hint hidden font-mono text-mono-sm text-wayfinding-amber">İkame → Ağır Dumbbell Yürüyüşü / Bant İtişi</span>
+                </div>
+                <input type="checkbox" checked data-equip="Sled" class="equip-chk rounded text-wayfinding-green focus:ring-signal-yellow">
+              </label>
+              <label class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-gutter-sm cursor-pointer">
+                <div>
+                  <span class="font-title text-title-md text-light-on-surface block">Wall Ball &amp; Sandbag / KB</span>
+                  <span class="equip-swap-hint hidden font-mono text-mono-sm text-wayfinding-amber">İkame → Dumbbell Thruster &amp; Lunge</span>
+                </div>
+                <input type="checkbox" checked data-equip="WallBall" class="equip-chk rounded text-wayfinding-green focus:ring-signal-yellow">
+              </label>
+            </div>
+          </div>
+
+          <!-- Sub-step 4: Audio & Screen Preferences + PrimaryCtaDock -->
+          <div id="ob-step-4" class="ob-pane hidden flex flex-col gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Ses &amp; Ekran Tercihi</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Antrenman sırasında dokunmatik müdahaleyi sıfıra indir.</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between cursor-pointer">
+                <span class="font-body text-body-sm text-light-on-surface">Sesli Koçluk &amp; Son 5 sn Geri Sayım</span>
+                <input id="pref-voice" type="checkbox" checked class="rounded text-wayfinding-green focus:ring-signal-yellow">
+              </label>
+              <label class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between cursor-pointer">
+                <span class="font-body text-body-sm text-light-on-surface">Müzik Kısma (Audio Ducking)</span>
+                <input id="pref-ducking" type="checkbox" checked class="rounded text-wayfinding-green focus:ring-signal-yellow">
+              </label>
+              <label class="p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between cursor-pointer">
+                <span class="font-body text-body-sm text-light-on-surface">Büyük Ekran / Tablet Yansıtma Modu</span>
+                <input id="pref-cast" type="checkbox" class="rounded text-wayfinding-green focus:ring-signal-yellow">
+              </label>
+            </div>
+          </div>
+
+          <!-- PrimaryCtaDock -->
+          <div class="flex items-center gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant">
+            <button id="btn-ob-prev" type="button" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm">
+              ← Geri
+            </button>
+            <button id="btn-ob-next" type="button" class="flex-1 py-gutter-sm rounded bg-signal-yellow text-on-signal-yellow font-label text-label-lg">
+              İleri →
+            </button>
+            <button id="btn-complete-onboarding" type="button" class="hidden flex-1 py-gutter-sm rounded bg-wayfinding-green text-on-wayfinding-green font-label text-label-lg">
+              Programımı Oluştur ✓
+            </button>
+          </div>
+          <span id="profile-role-badge" class="hidden">SPORCU</span>
         </div>
 
         <!-- Signed-In View -->
@@ -361,6 +1120,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div>
               <p id="user-display-name" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Ahmet Taner</p>
               <p id="user-display-email" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">ahmet.taner@gmail.com</p>
+              <p id="user-profile-summary" class="font-mono text-mono-sm text-light-on-surface mt-gutter-xs">Open Erkek • 04:45 /km • HYROX Amsterdam</p>
             </div>
           </div>
 
@@ -393,14 +1153,159 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
   </div>
 
+  <script>/**
+ * Schiphol HYROX — Shared Frontend API & WebSocket Client
+ * Auto-detects local development vs. Render/production hostnames
+ * with automatic localStorage fallback when offline.
+ */
+(function (global) {
+  var isLocal = !global.location || global.location.hostname === 'localhost' || global.location.hostname === '127.0.0.1' || global.location.protocol === 'file:';
+  var API_BASE = global.HYROX_API_BASE || (isLocal ? 'http://localhost:4000' : 'https://hyrox-backend.onrender.com');
+  var WS_BASE = API_BASE.replace(/^http/, 'ws');
+
+  var authToken = null;
+
+  async function request(path, options) {
+    try {
+      var headers = { 'Content-Type': 'application/json' };
+      if (authToken) headers['Authorization'] = 'Bearer ' + authToken;
+      var res = await fetch(API_BASE + path, Object.assign({
+        headers: headers,
+      }, options || {}));
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    } catch (err) {
+      return { offline: true, error: String(err) };
+    }
+  }
+
+  global.HyroxClient = {
+    apiBase: API_BASE,
+    setToken: function (token) {
+      authToken = token;
+    },
+    loginWithGoogle: async function (payload) {
+      var data = await request('/api/auth/google', { method: 'POST', body: JSON.stringify(payload) });
+      if (data && data.token) authToken = data.token;
+      return data;
+    },
+    selectRole: async function (userId, role) {
+      var data = await request('/api/auth/select-role', {
+        method: 'POST',
+        body: JSON.stringify({ userId: userId, role: role }),
+      });
+      if (data && data.token) authToken = data.token;
+      return data;
+    },
+    createGroup: function (payload) {
+      return request('/api/groups', { method: 'POST', body: JSON.stringify(payload) });
+    },
+    joinGroupByToken: function (token, athleteId) {
+      return request('/api/groups/join/' + token, { method: 'POST', body: JSON.stringify({ athleteId: athleteId }) });
+    },
+    generatePlan: function (payload) {
+      return request('/api/plans/generate', { method: 'POST', body: JSON.stringify(payload) });
+    },
+    predictRace: function (payload) {
+      return request('/api/analytics/predict-race', { method: 'POST', body: JSON.stringify(payload) });
+    },
+    submitQuickLog: function (assignmentId, payload) {
+      return request('/api/assignments/' + assignmentId + '/quick-log', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+    },
+    fetchNotifications: function (userId) {
+      return request('/api/notifications/' + userId, { method: 'GET' });
+    },
+    triggerSpotifyCue: function (liveClassId, blockIndex) {
+      return request('/api/spotify/play-cue', {
+        method: 'PUT',
+        body: JSON.stringify({ liveClassId: liveClassId, blockIndex: blockIndex }),
+      });
+    },
+    connectLiveClass: function (liveClassId, onMessage) {
+      try {
+        var ws = new WebSocket(WS_BASE + '/ws/live-class/' + liveClassId);
+        ws.onmessage = function (ev) {
+          if (onMessage) onMessage(JSON.parse(ev.data));
+        };
+        return ws;
+      } catch (e) {
+        return null;
+      }
+    },
+    fetchCoachFolders: function (coachId) {
+      return request('/api/coach/folders?coachId=' + encodeURIComponent(coachId), { method: 'GET' });
+    },
+    createCoachFolder: function (payload) {
+      return request('/api/coach/folders', { method: 'POST', body: JSON.stringify(payload) });
+    },
+    fetchCoachWorkouts: function (coachId, folderId) {
+      var q = 'coachId=' + encodeURIComponent(coachId) + (folderId ? '&folderId=' + encodeURIComponent(folderId) : '');
+      return request('/api/coach/workouts?' + q, { method: 'GET' });
+    },
+    saveCoachWorkout: function (payload) {
+      return request('/api/coach/workouts', { method: 'POST', body: JSON.stringify(payload) });
+    },
+    launchWorkoutToTv: function (workoutId) {
+      return request('/api/coach/workouts/' + workoutId + '/launch-tv', { method: 'PATCH', body: JSON.stringify({}) });
+    },
+    updateCoachBranding: function (payload) {
+      return request('/api/coach/branding', { method: 'PATCH', body: JSON.stringify(payload) });
+    },
+    get12WeekProgram: function (week) {
+      var q = week ? '?week=' + encodeURIComponent(week) : '';
+      return request('/api/v1/program/12-week' + q, { method: 'GET' });
+    },
+    resolveEquipmentSwap: function (missingEquipment) {
+      return request('/api/v1/program/equipment-swap', {
+        method: 'POST',
+        body: JSON.stringify({ missingEquipment: missingEquipment }),
+      });
+    },
+    completeZeroSensorWorkout: function (payload) {
+      return request('/api/v1/workouts/complete', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+    },
+  };
+})(window);
+</script>
   <script>
     (function () {
       const signedOut = document.getElementById('view-signed-out');
       const roleSelect = document.getElementById('view-role-select');
+      const athleteProfile = document.getElementById('view-athlete-profile');
       const signedIn = document.getElementById('view-signed-in');
+      const wizardHeader = document.getElementById('auth-wizard-steps');
       let pickedRole = 'athlete';
+      let currentUserId = 'demo-user-001';
       let currentName = 'Ahmet Taner (Google)';
       let currentEmail = 'ahmet.taner@gmail.com';
+
+      function setWizardStep(step) {
+        wizardHeader.classList.remove('hidden');
+        document.querySelectorAll('.auth-wiz-pill').forEach(pill => {
+          const s = Number(pill.dataset.authStep);
+          if (s === step) {
+            pill.className = 'auth-wiz-pill px-gutter-xs py-gutter-xs rounded bg-signal-yellow text-on-signal-yellow font-label text-label-sm text-center';
+          } else if (s < step) {
+            pill.className = 'auth-wiz-pill px-gutter-xs py-gutter-xs rounded bg-wayfinding-green text-on-wayfinding-green font-label text-label-sm text-center';
+          } else {
+            pill.className = 'auth-wiz-pill px-gutter-xs py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm text-center';
+          }
+        });
+      }
+
+      function showSignedOut() {
+        signedOut.classList.remove('hidden');
+        roleSelect.classList.add('hidden');
+        athleteProfile.classList.add('hidden');
+        signedIn.classList.add('hidden');
+        setWizardStep(1);
+      }
 
       function showRoleSelect(name, email) {
         currentName = name;
@@ -408,19 +1313,100 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         document.getElementById('role-user-name').textContent = name;
         document.getElementById('role-user-email').textContent = email;
         signedOut.classList.add('hidden');
+        athleteProfile.classList.add('hidden');
         signedIn.classList.add('hidden');
         roleSelect.classList.remove('hidden');
+        setWizardStep(2);
       }
+
+      function showAthleteProfile() {
+        document.getElementById('profile-role-badge').textContent = pickedRole === 'coach' ? 'ANTRENÖR' : 'SPORCU';
+        signedOut.classList.add('hidden');
+        roleSelect.classList.add('hidden');
+        signedIn.classList.add('hidden');
+        athleteProfile.classList.remove('hidden');
+        setWizardStep(3);
+      }
+
+      let obSubStep = 1;
+      let pickedGoal = 'First Timer (12H Starter)';
+      let pickedDays = 4;
+
+      function renderObStep(step) {
+        obSubStep = step;
+        document.getElementById('onboard-step-label').textContent = `ADIM ${step} / 4`;
+        document.querySelectorAll('.ob-pane').forEach((p, idx) => {
+          p.classList.toggle('hidden', idx + 1 !== step);
+        });
+        document.querySelectorAll('.ob-bar-btn').forEach((b, idx) => {
+          b.className = idx + 1 <= step
+            ? 'ob-bar-btn h-2 rounded-full bg-signal-yellow transition-colors'
+            : 'ob-bar-btn h-2 rounded-full bg-light-surface-container transition-colors';
+        });
+        document.getElementById('btn-ob-next').classList.toggle('hidden', step === 4);
+        document.getElementById('btn-complete-onboarding').classList.toggle('hidden', step !== 4);
+      }
+
+      document.querySelectorAll('.ob-bar-btn').forEach(b => {
+        b.addEventListener('click', () => renderObStep(Number(b.dataset.obStep)));
+      });
+
+      document.querySelectorAll('.goal-card').forEach(card => {
+        card.addEventListener('click', () => {
+          pickedGoal = card.dataset.goal;
+          document.querySelectorAll('.goal-card').forEach(c => {
+            const active = c.dataset.goal === pickedGoal;
+            c.className = active
+              ? 'goal-card text-left p-gutter-sm rounded border-2 border-light-inverse-surface bg-light-surface-container-lowest'
+              : 'goal-card text-left p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low';
+          });
+        });
+      });
+
+      document.querySelectorAll('.days-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pickedDays = Number(btn.dataset.days);
+          document.querySelectorAll('.days-btn').forEach(b => {
+            const active = Number(b.dataset.days) === pickedDays;
+            b.className = active
+              ? 'days-btn py-gutter-sm rounded bg-signal-yellow text-on-signal-yellow font-mono text-mono-md'
+              : 'days-btn py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md';
+          });
+        });
+      });
+
+      document.querySelectorAll('.equip-chk').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const hint = chk.closest('label').querySelector('.equip-swap-hint');
+          if (hint) hint.classList.toggle('hidden', chk.checked);
+        });
+      });
+
+      document.getElementById('btn-ob-prev').addEventListener('click', () => {
+        if (obSubStep > 1) renderObStep(obSubStep - 1);
+        else showRoleSelect(currentName, currentEmail);
+      });
+      document.getElementById('btn-ob-next').addEventListener('click', () => {
+        if (obSubStep < 4) renderObStep(obSubStep + 1);
+      });
 
       function showSignedIn(name, email, role) {
         document.getElementById('user-display-name').textContent = name;
         document.getElementById('user-display-email').textContent = email;
+        const cat = document.getElementById('onboard-cat').value;
+        const pace = document.getElementById('onboard-pace').value.trim() || '04:45 /km';
+        const race = document.getElementById('onboard-race').value;
+        const missing = Array.from(document.querySelectorAll('.equip-chk')).filter(c => !c.checked).map(c => c.dataset.equip);
+        const equipShort = missing.length ? `İkame (${missing.join(', ')})` : 'Tam Salon';
+        document.getElementById('user-profile-summary').textContent = `${pickedGoal} • ${pickedDays} Gün • ${cat} • ${pace} • ${race} • ${equipShort}`;
         const isCoach = role === 'coach';
         document.getElementById('active-role-pill').textContent = isCoach ? 'ROL: ANTRENÖR' : 'ROL: SPORCU';
         document.getElementById('cta-athlete').classList.toggle('hidden', isCoach);
         document.getElementById('cta-coach').classList.toggle('hidden', !isCoach);
         signedOut.classList.add('hidden');
         roleSelect.classList.add('hidden');
+        athleteProfile.classList.add('hidden');
+        wizardHeader.classList.add('hidden');
         signedIn.classList.remove('hidden');
       }
 
@@ -437,11 +1423,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
-      document.getElementById('btn-google-login').addEventListener('click', () => {
+      document.getElementById('btn-google-login').addEventListener('click', async () => {
+        if (window.HyroxClient) {
+          const res = await window.HyroxClient.loginWithGoogle({
+            googleSub: 'google-oauth-ahmet-001',
+            email: 'ahmet.taner@gmail.com',
+            fullName: 'Ahmet Taner'
+          });
+          if (res && res.user && res.user.id) currentUserId = res.user.id;
+        }
         showRoleSelect('Ahmet Taner (Google)', 'ahmet.taner@gmail.com');
       });
 
+      document.getElementById('btn-back-to-login').addEventListener('click', showSignedOut);
       document.getElementById('btn-confirm-role').addEventListener('click', () => {
+        renderObStep(1);
+        showAthleteProfile();
+      });
+      document.getElementById('btn-complete-onboarding').addEventListener('click', async () => {
+        const missing = Array.from(document.querySelectorAll('.equip-chk')).filter(c => !c.checked).map(c => c.dataset.equip);
+        try {
+          localStorage.setItem('hyrox_onboarding_v1', JSON.stringify({
+            goal: pickedGoal,
+            weeklyDays: pickedDays,
+            division: document.getElementById('onboard-cat').value,
+            pace: document.getElementById('onboard-pace').value,
+            race: document.getElementById('onboard-race').value,
+            raceDate: document.getElementById('onboard-race-date').value,
+            missingEquip: missing,
+            voice: document.getElementById('pref-voice').checked,
+            ducking: document.getElementById('pref-ducking').checked,
+            cast: document.getElementById('pref-cast').checked
+          }));
+        } catch (e) {}
+        if (window.HyroxClient) {
+          await window.HyroxClient.selectRole(currentUserId, pickedRole === 'coach' ? 'COACH' : 'ATHLETE');
+        }
         showSignedIn(currentName, currentEmail, pickedRole);
       });
 
@@ -449,11 +1466,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         showSignedIn('Misafir Sporcu', 'yerel-oturum@hyrox-planner.local', 'athlete');
       });
 
-      document.getElementById('btn-logout').addEventListener('click', () => {
-        signedIn.classList.add('hidden');
-        roleSelect.classList.add('hidden');
-        signedOut.classList.remove('hidden');
-      });
+      document.getElementById('btn-logout').addEventListener('click', showSignedOut);
     })();
   </script>
 

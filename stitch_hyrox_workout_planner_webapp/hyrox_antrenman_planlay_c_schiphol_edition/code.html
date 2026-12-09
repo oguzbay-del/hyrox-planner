@@ -12,10 +12,14 @@ globalThis.tailwind.config = {
       colors: {
         'signal-yellow': '#FFD100',
         'on-signal-yellow': '#1F1B10',
-        'wayfinding-green': '#0E7A45',
+        'wayfinding-green': '#286044',
         'on-wayfinding-green': '#FFFFFF',
         'wayfinding-amber': '#A15C07',
         'on-wayfinding-amber': '#FFFFFF',
+        'switch-off': '#666666',
+        'switch-on': '#286044',
+        'switch-thumb': '#FFFFFF',
+        'switch-disabled': '#AAAAAA',
         'light-primary': '#725C00',
         'light-on-primary': '#FFFFFF',
         'light-primary-container': '#FFD100',
@@ -126,19 +130,600 @@ globalThis.tailwind.config = {
       transitionDuration: {
         'state-change': '100ms',
         'surface-enter': '220ms',
+        'reduced-motion': '0ms',
       },
       transitionDelay: {
         'state-change': '0ms',
         'surface-enter': '0ms',
+        'reduced-motion': '0ms',
       },
       transitionTimingFunction: {
         'state-change': 'ease-out',
         'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'reduced-motion': 'linear',
       },
     },
   },
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script>(function () {
+  const NAV_ITEMS = [
+    { id: 'HyroxPlanner.html', label: 'Planlayıcı', href: '../hyrox-planner/HyroxPlanner.html', section: 'Öğrenci Akışı' },
+    { id: 'HaftalikTakvim.html', label: 'Takvim', href: '../weekly-calendar/HaftalikTakvim.html', section: 'Öğrenci Akışı' },
+    { id: 'EgzersizZamanlayici.html', label: 'Zamanlayıcı', href: '../workout-timer/EgzersizZamanlayici.html', section: 'Öğrenci Akışı' },
+    { id: 'YarisSimulasyonu.html', label: 'Yarış Sim.', href: '../race-simulation/YarisSimulasyonu.html', section: 'Yarış & Analitik' },
+    { id: 'PerformansAnalitigi.html', label: 'Analitik', href: '../analytics-progress/PerformansAnalitigi.html', section: 'Yarış & Analitik' },
+    { id: 'HyroxKuralKitabi.html', label: 'Kural Kitabı', href: '../rulebook-standards/HyroxKuralKitabi.html', section: 'Yarış & Analitik' },
+    { id: 'AntrenorPaneli.html', label: 'Antrenör', href: '../coach-dashboard/AntrenorPaneli.html', section: 'Antrenör & Salon' }
+  ];
+
+  const PAGE_HELP = {
+    'GirisEkrani.html': {
+      section: 'Öğrenci Günlük Akışı',
+      title: 'Google ile Giriş & Hesap Doğrulama',
+      summary: 'Sporcu, antrenör veya kulüp yöneticisi olarak Google hesabınla güvenli oturum açmanı sağlar.',
+      actions: [
+        'Rolünü (Sporcu, Antrenör veya Admin) seçerek tek tıkla giriş yap.',
+        'Google Takvim ve giyilebilir cihaz senkronizasyonu için izinleri yönet.',
+        'Giriş sonrası doğrudan kendi rolüne uygun ana ekrana yönlendirilirsin.'
+      ],
+      links: [
+        { label: 'Planlayıcıya Geç', href: '../hyrox-planner/HyroxPlanner.html' },
+        { label: 'Antrenör Paneli', href: '../coach-dashboard/AntrenorPaneli.html' }
+      ]
+    },
+    'HyroxPlanner.html': {
+      section: 'Öğrenci Günlük Akışı',
+      title: 'HYROX Antrenman Planlayıcı',
+      summary: 'Seviyene, yarış kategorine ve hedef tarihine göre 12 haftalık kişisel HYROX antrenman programını oluşturur.',
+      actions: [
+        'Bölüm, seviye ve ekipman erişimini seçerek haftalık planı anında hesapla.',
+        'İstasyon ağırlıklarını ve koşu tempolarını kendi PR değerlerine göre uyarla.',
+        'Oluşturduğun programı Takvim veya Zamanlayıcı ekranına tek tıkla aktar.'
+      ],
+      links: [
+        { label: 'Haftalık Takvim', href: '../weekly-calendar/HaftalikTakvim.html' },
+        { label: 'Zamanlayıcı', href: '../workout-timer/EgzersizZamanlayici.html' }
+      ]
+    },
+    'HaftalikTakvim.html': {
+      section: 'Öğrenci Günlük Akışı',
+      title: 'Haftalık Antrenman Takvimi',
+      summary: '12 haftalık programdaki günlük seansları, faz geçişlerini ve tamamlanan antrenmanları takvim üzerinde yönetir.',
+      actions: [
+        'Hafta ve gün seçerek o günün koşu + istasyon içeriğini görüntüle.',
+        'Tamamlanan seansları işaretle ve haftalık yük uyumunu takip et.',
+        'Seçili günü doğrudan Egzersiz Zamanlayıcı ile başlat.'
+      ],
+      links: [
+        { label: 'Planlayıcı', href: '../hyrox-planner/HyroxPlanner.html' },
+        { label: 'Zamanlayıcı', href: '../workout-timer/EgzersizZamanlayici.html' }
+      ]
+    },
+    'EgzersizZamanlayici.html': {
+      section: 'Öğrenci Günlük Akışı',
+      title: 'Egzersiz Zamanlayıcı',
+      summary: 'Salon ve bireysel antrenmanlar için For Time, AMRAP, EMOM ve Tabata modlarında canlı kronometre ve tur takibi sunar.',
+      actions: [
+        'Üstten seansını (A, B, C, D veya Manuel) ve zamanlayıcı modunu seç.',
+        'Ekipman yoksa "Ekipman Yok → İkame Et" ile alternatif istasyona geç.',
+        'Antrenman sonunda RPE puanını girip seansı tamamlayarak kaydını sakla.'
+      ],
+      links: [
+        { label: 'Haftalık Takvim', href: '../weekly-calendar/HaftalikTakvim.html' },
+        { label: 'Kural Kitabı', href: '../rulebook-standards/HyroxKuralKitabi.html' }
+      ]
+    },
+    'EgzersizZamanlayiciMobil.html': {
+      section: 'Öğrenci Günlük Akışı',
+      title: 'Egzersiz Zamanlayıcı (Mobil)',
+      summary: 'Telefon ekranı için sadeleştirilmiş büyük sayaçlı salon kronometresi ve hızlı tur kayıt aracıdır.',
+      actions: [
+        'Tek elle başlat/duraklat ve tur geçişlerini kaydet.',
+        'Eksik ekipman varsa anında alternatif istasyon önerisi al.',
+        'Seans bitiminde RPE ve toplam süreyi tek dokunuşla kaydet.'
+      ],
+      links: [
+        { label: 'Mobil Salon Companion', href: '../mobile-companion/MobilSalonEkrani.html' }
+      ]
+    },
+    'MobilSalonEkrani.html': {
+      section: 'Öğrenci Günlük Akışı',
+      title: 'Mobil Salon Companion',
+      summary: 'Salondaki akışa cep telefonundan eşlik etmeni, Spotify/sesli komut ve hızlı ders seçimini yönetmeni sağlar.',
+      actions: [
+        'Antrenör hızlı seçiminden günün dersini ve istasyon sırasını aç.',
+        'Canlı salon TV panosuyla eşzamanlı süreyi ve sıradaki bloğu gör.',
+        'Ders dışı hızlı kayıt veya QR okutma ekranına tek dokunuşla geç.'
+      ],
+      links: [
+        { label: 'Ders Dışı Hızlı Kayıt', href: '../quick-log/DersDisiHizliKayit.html' },
+        { label: 'Mobil Zamanlayıcı', href: '../workout-timer-mobile/EgzersizZamanlayiciMobil.html' }
+      ]
+    },
+    'DersDisiHizliKayit.html': {
+      section: 'Öğrenci Günlük Akışı',
+      title: 'Ders Dışı Hızlı Kayıt',
+      summary: 'Kulüp dersi dışında yaptığın koşu, ergometre veya bireysel istasyon çalışmalarını 30 saniyede günlüğüne ekler.',
+      actions: [
+        'Aktivite türünü, süreyi ve algılanan zorluk (RPE) seviyesini seç.',
+        'Varsa giyilebilir cihaz veya kalp atış özeti notunu ekle.',
+        'Kaydedilen antrenman haftalık yük analizine otomatik dahil edilir.'
+      ],
+      links: [
+        { label: 'Performans Analitiği', href: '../analytics-progress/PerformansAnalitigi.html' }
+      ]
+    },
+    'YarisSimulasyonu.html': {
+      section: 'Yarış & Analitik',
+      title: 'Yarış Simülasyonu & Split Kaydedici',
+      summary: '8 × 1000m koşu ve 8 HYROX istasyonunun tamamını veya yarı simülasyonunu bölüm süreleriyle ölçer.',
+      actions: [
+        'Tam yarış veya yarı simülasyon formatını seçerek split sayacını başlat.',
+        'Her Roxzone geçişinde süreyi kaydedip hedef tempoyla farkını gör.',
+        'Simülasyon sonunda tahmini resmi yarış bitiş süreni hesapla.'
+      ],
+      links: [
+        { label: 'Performans Analitiği', href: '../analytics-progress/PerformansAnalitigi.html' },
+        { label: 'Kural Kitabı', href: '../rulebook-standards/HyroxKuralKitabi.html' }
+      ]
+    },
+    'YarisSimulasyonuMobil.html': {
+      section: 'Yarış & Analitik',
+      title: 'Yarış Simülasyonu (Mobil)',
+      summary: 'Saha kenarında veya koşu bandında her 1 km + istasyon geçişini tek dokunuşla split olarak kaydeder.',
+      actions: [
+        'Sıradaki istasyon ve hedef ağırlığı görerek geçiş yap.',
+        'Roxzone sürelerini ayrı ölçerek zaman kaybını tespit et.'
+      ],
+      links: [
+        { label: 'Yarış Günü Cep Kartı', href: '../race-day-card/YarisGunuKarti.html' }
+      ]
+    },
+    'PerformansAnalitigi.html': {
+      section: 'Yarış & Analitik',
+      title: 'Performans & İlerleme Analitiği',
+      summary: 'Koşu tempolarını, istasyon PR gelişimini, ACWR yük dengesini ve yarışa hazırlık skorunu görselleştirir.',
+      actions: [
+        'Haftalık antrenman uyumu ve nabız/RPE trendlerini incele.',
+        'En yavaş olduğun istasyonları görüp geliştirme önerilerini uygula.',
+        'Tüm kişisel rekorlarını (PR) tek ekrandan takip et.'
+      ],
+      links: [
+        { label: 'Yarış Simülasyonu', href: '../race-simulation/YarisSimulasyonu.html' },
+        { label: 'Sporcu Profili', href: '../athlete-profile/SporcuProfili.html' }
+      ]
+    },
+    'SporcuProfili.html': {
+      section: 'Yarış & Analitik',
+      title: 'Sporcu Profili & PR Kartı',
+      summary: 'Kişisel yarış kategorini, aktif hedef yarışını, tüm istasyon rekorlarını ve bağlı cihazlarını yönetir.',
+      actions: [
+        'Division, hedef süre ve ekipman tercihlerini güncelle.',
+        'Bağlı giyilebilir cihaz ve antrenör eşleşme durumunu kontrol et.'
+      ],
+      links: [
+        { label: 'Performans Analitiği', href: '../analytics-progress/PerformansAnalitigi.html' }
+      ]
+    },
+    'YarisTakvimiTaper.html': {
+      section: 'Yarış & Analitik',
+      title: 'Resmi Yarış Takvimi & Taper Planlayıcı',
+      summary: 'Yaklaşan resmi HYROX yarışlarını listeler ve seçtiğin yarış tarihine göre son 2 haftalık taper (dinlenme/pik) planını ayarlar.',
+      actions: [
+        'Hedef yarışını seçerek geri sayımı ve taper başlangıç tarihini belirle.',
+        'Yarış haftası hacim düşüşü ve karbonhidrat/uyku hatırlatmalarını gör.'
+      ],
+      links: [
+        { label: 'Yarış Günü Cep Kartı', href: '../race-day-card/YarisGunuKarti.html' },
+        { label: 'Planlayıcı', href: '../hyrox-planner/HyroxPlanner.html' }
+      ]
+    },
+    'YarisGunuKarti.html': {
+      section: 'Yarış & Analitik',
+      title: 'Yarış Günü Cep Kartı',
+      summary: 'Yarış sabahı dalga saati, Roxzone numarası, hedef split süreleri ve istasyon ağırlıklarını tek bakışta sunar.',
+      actions: [
+        'Isınma zamanını ve çıkış saatini kontrol et.',
+        'Her istasyon için hedef süre ve kural hatırlatmasını hızlıca gözden geçir.'
+      ],
+      links: [
+        { label: 'Kural Kitabı (Mobil)', href: '../rulebook-standards-mobile/HyroxKuralKitabiMobil.html' }
+      ]
+    },
+    'DoublesPartner.html': {
+      section: 'Yarış & Analitik',
+      title: 'Doubles Partner Koordinasyon',
+      summary: 'HYROX Doubles kategorisinde partnerinle istasyon paylaşımını, tekrar dağılımını ve ortak hedef tempoyu planlar.',
+      actions: [
+        '8 istasyonun her birinde kimin başlayacağını ve değişim stratejisini belirle.',
+        'Partnerlerin bireysel güçlerine göre tahmini toplam yarış süresini hesapla.'
+      ],
+      links: [
+        { label: 'Yarış Simülasyonu', href: '../race-simulation/YarisSimulasyonu.html' }
+      ]
+    },
+    'HyroxKuralKitabi.html': {
+      section: 'Yarış & Analitik',
+      title: 'HYROX Kural Kitabı & Ağırlık Standartları',
+      summary: '2026/2027 sezonu resmi HYROX kategori ağırlıklarını, istasyon mesafelerini ve zaman cezası kurallarını listeler.',
+      actions: [
+        'Men Open, Women Open, Pro veya Doubles kategorisini seçerek ağırlıkları filtrele.',
+        '8 istasyonun resmi mesafe, tekrar ve hedef yükseklik standartlarını incele.',
+        'Sağ panelden no-rep ve eksik tur cezalarının yarış süresine etkisini gör.'
+      ],
+      links: [
+        { label: 'Yarış Simülasyonunda Dene', href: '../race-simulation/YarisSimulasyonu.html' },
+        { label: 'Zamanlayıcıya Dön', href: '../workout-timer/EgzersizZamanlayici.html' }
+      ]
+    },
+    'HyroxKuralKitabiMobil.html': {
+      section: 'Yarış & Analitik',
+      title: 'HYROX Kural Kitabı (Mobil)',
+      summary: 'Yarış alanında veya salonda kategori ağırlıklarını ve no-rep kurallarını telefondan hızlıca kontrol etmeni sağlar.',
+      actions: [
+        'Kategorini seçip tüm istasyon ağırlıklarını tek ekranda gör.',
+        'Hareket standardı ve ceza kurallarını anında kontrol et.'
+      ],
+      links: [
+        { label: 'Yarış Günü Cep Kartı', href: '../race-day-card/YarisGunuKarti.html' }
+      ]
+    },
+    'BildirimMerkezi.html': {
+      section: 'Yarış & Analitik',
+      title: 'Öğrenci Bildirim & Ödev Merkezi',
+      summary: 'Antrenörünün gönderdiği form geri bildirimlerini, telafi derslerini, yeni program ödevlerini ve yarış uyarılarını toplar.',
+      actions: [
+        'Okunmamış antrenör notlarını ve ödevleri incele.',
+        'Bildirim içindeki bağlantıyla doğrudan ilgili antrenmana veya videoya geç.'
+      ],
+      links: [
+        { label: 'Haftalık Takvim', href: '../weekly-calendar/HaftalikTakvim.html' }
+      ]
+    },
+    'AntrenorPaneli.html': {
+      section: 'Antrenör & Salon',
+      title: 'Antrenör Yönetim Paneli',
+      summary: 'Tüm sporcularının haftalık uyumunu, riskli yük durumlarını, yaklaşan dersleri ve bekleyen geri bildirimleri yönetir.',
+      actions: [
+        'Sporcu listesini tarayıp düşük uyumlu veya yüksek yorgunluklu kişileri gör.',
+        'Ders Tasarlayıcı, Canlı Konsol ve Yoklama ekranlarına tek tıkla geç.'
+      ],
+      links: [
+        { label: 'Ders & TV Tasarlayıcı', href: '../coach-workout-designer/AntrenorDersTasarlayici.html' },
+        { label: 'Canlı Salon Konsolu', href: '../coach-live-console/AntrenorCanliKonsol.html' }
+      ]
+    },
+    'AntrenorDersTasarlayici.html': {
+      section: 'Antrenör & Salon',
+      title: 'Antrenör Ders & TV Posteri Tasarlayıcı',
+      summary: 'Grup dersleri için klasörlü antrenman blokları oluşturur ve Canlı Salon TV panosunu anında günceller.',
+      actions: [
+        '12 haftalık şablonlardan veya sıfırdan istasyon bloklarını düzenle.',
+        'Ekipman kapasitesine göre ikame istasyon kurallarını tanımla.',
+        'Tasarladığın dersi tek tıkla Canlı Salon TV ekranına yayınla.'
+      ],
+      links: [
+        { label: 'Canlı Salon TV', href: '../live-tv-board/CanliSalonTV.html' },
+        { label: 'Şablon Kütüphanesi', href: '../template-library/SablonKutuphanesi.html' }
+      ]
+    },
+    'CanliSalonTV.html': {
+      section: 'Antrenör & Salon',
+      title: 'Canlı Salon TV & Statik Poster',
+      summary: 'Salon ekranında sporcuların uzaktan rahatça okuyabileceği dev kronometre, istasyon rotasyonu ve nabız/tempo rehberini gösterir.',
+      actions: [
+        'Büyük ekran modunda aktif turu, kalan süreyi ve sıradaki istasyonu yansıt.',
+        'İstasyon değişikliği veya statik WOD posteri görünümü arasında geçiş yap.'
+      ],
+      links: [
+        { label: 'Antrenör Canlı Konsolu', href: '../coach-live-console/AntrenorCanliKonsol.html' }
+      ]
+    },
+    'AntrenorCanliKonsol.html': {
+      section: 'Antrenör & Salon',
+      title: 'Antrenör Canlı Ders Konsolu',
+      summary: 'Ders sırasında sahadan kronometreyi, müzik/Spotify akışını, istasyon rotasyonunu ve TV panosunu uzaktan kumanda eder.',
+      actions: [
+        'Isınma, istasyon blokları ve soğuma adımlarını tek dokunuşla yönet.',
+        'TV panosu ve sporcu mobil ekranlarını eşzamanlı olarak ileri al.'
+      ],
+      links: [
+        { label: 'Canlı Salon TV', href: '../live-tv-board/CanliSalonTV.html' },
+        { label: 'Yoklama & Telafi', href: '../attendance-makeup/YoklamaTelafi.html' }
+      ]
+    },
+    'SablonKutuphanesi.html': {
+      section: 'Antrenör & Salon',
+      title: 'HYROX Şablon & Ödev Kütüphanesi',
+      summary: 'Hazır HYROX ders şablonlarını, Compromised Running setlerini ve ödev paketlerini saklayıp gruplara atamanı sağlar.',
+      actions: [
+        'Seviye veya odak istasyonuna göre hazır şablon ara.',
+        'Seçtiğin şablonu Ders Tasarlayıcıya yükle veya doğrudan sporcuya ödev olarak gönder.'
+      ],
+      links: [
+        { label: 'Ders Tasarlayıcı', href: '../coach-workout-designer/AntrenorDersTasarlayici.html' }
+      ]
+    },
+    'FormVideoGeriBildirim.html': {
+      section: 'Antrenör & Salon',
+      title: 'İstasyon Form & Video Geri Bildirim',
+      summary: 'Sporcuların yüklediği Wall Ball, Sled Push veya Sandbag Lunge videolarını zaman damgalı teknik notlarla değerlendirir.',
+      actions: [
+        'İstasyon videosunu inceleyip saniye bazlı form düzeltme notu ekle.',
+        'Onaylanan veya düzeltme gereken tekniği sporcuya bildirim olarak ilet.'
+      ],
+      links: [
+        { label: 'Antrenör Paneli', href: '../coach-dashboard/AntrenorPaneli.html' }
+      ]
+    },
+    'YoklamaTelafi.html': {
+      section: 'Antrenör & Salon',
+      title: 'Ders Yoklama & Telafi Atama',
+      summary: 'Salon derslerinin yoklamasını alır ve derse katılamayan sporculara otomatik veya manuel telafi antrenmanı atar.',
+      actions: [
+        'Gelen, geç kalan ve gelmeyen sporcuları tek tıkla işaretle.',
+        'Katılamayan sporculara eşdeğer bireysel telafi seansı gönder.'
+      ],
+      links: [
+        { label: 'Sınıf & Grup Yönetimi', href: '../group-management/SinifGrupYonetimi.html' }
+      ]
+    },
+    'KulupOzetRaporu.html': {
+      section: 'Antrenör & Salon',
+      title: 'Kulüp Özet Raporu',
+      summary: 'Kulüp genelindeki aktif sporcu katılımını, ders doluluk oranlarını ve yarışa hazırlık metriklerini özetler.',
+      actions: [
+        'Haftalık ve aylık ders katılım trendlerini incele.',
+        'Gruplar arası performans ve devamlılık karşılaştırması yap.'
+      ],
+      links: [
+        { label: 'Admin Yönetimi', href: '../admin-management/AdminYonetim.html' }
+      ]
+    },
+    'SinifGrupYonetimi.html': {
+      section: 'Sınıf & Admin Yönetimi',
+      title: 'Sınıf, Grup & Davet Yönetimi',
+      summary: 'Antrenman gruplarını, kontenjanları, sınıf programlarını ve yeni sporcu davet kodlarını yönetir.',
+      actions: [
+        'Yeni sınıf veya seviye grubu oluşturup antrenör ata.',
+        'Davet bağlantısı veya QR kod üretip sporcuları gruba dahil et.'
+      ],
+      links: [
+        { label: 'Sporcu & Antrenör Eşleşme', href: '../coach-athlete-matching/SporcuAntrenorEslesme.html' }
+      ]
+    },
+    'SporcuAntrenorEslesme.html': {
+      section: 'Sınıf & Admin Yönetimi',
+      title: 'Sporcu & Antrenör Arama, Davet & Onay',
+      summary: 'Sporcular ile antrenörlerin birbirini bulmasını, davet göndermesini ve eşleşme taleplerini onaylamasını sağlar.',
+      actions: [
+        'İsim, kod veya uzmanlık alanına göre arama yap.',
+        'Bekleyen davet ve eşleşme isteklerini onayla veya reddet.'
+      ],
+      links: [
+        { label: 'Mobil QR Kod Okut', href: '../qr-connect-mobile/MobilQRKodOkut.html' }
+      ]
+    },
+    'MobilQRKodOkut.html': {
+      section: 'Sınıf & Admin Yönetimi',
+      title: 'Mobil QR Oluştur, Okut & Davet',
+      summary: 'Salonda yan yana iken QR kod okutarak sporcu-antrenör bağlantısını veya sınıf kaydını saniyeler içinde tamamlar.',
+      actions: [
+        'Kendi kişisel davet QR kodunu göster veya karşı tarafın kodunu okut.',
+        'Anında onaylanan eşleşmeyle program paylaşımını başlat.'
+      ],
+      links: [
+        { label: 'Sporcu & Antrenör Eşleşme', href: '../coach-athlete-matching/SporcuAntrenorEslesme.html' }
+      ]
+    },
+    'AdminYonetim.html': {
+      section: 'Sınıf & Admin Yönetimi',
+      title: 'Admin — Kullanıcı, Antrenör & İlişki Yönetimi',
+      summary: 'Tüm kulüp kullanıcılarını, antrenör yetkilerini, sporcu-antrenör ilişkilerini ve bildirim kurallarını merkezi olarak yönetir.',
+      actions: [
+        'Yeni kullanıcı veya antrenör hesabı tanımla, rol yetkilerini düzenle.',
+        'Kurumsal ilişkileri ve sistem bildirim kurallarını denetle.'
+      ],
+      links: [
+        { label: 'Bildirim Kuralları', href: '../notification-rules/BildirimKurallari.html' },
+        { label: 'Kulüp Özet Raporu', href: '../club-report/KulupOzetRaporu.html' }
+      ]
+    },
+    'BildirimKurallari.html': {
+      section: 'Sınıf & Admin Yönetimi',
+      title: 'Bildirim Kuralları',
+      summary: 'Otomatik ders hatırlatmaları, yoklama telafi bildirimleri ve antrenör uyarı tetikleyicilerini yapılandırır.',
+      actions: [
+        'Hangi olaylarda push/e-posta bildirimi gideceğini aç veya kapat.',
+        'Yarış haftası ve yüksek yük uyarı eşiklerini belirle.'
+      ],
+      links: [
+        { label: 'Admin Yönetimi', href: '../admin-management/AdminYonetim.html' }
+      ]
+    }
+  };
+
+  function getCurrentFile() {
+    const parts = (window.location.pathname || '').split('/');
+    return parts[parts.length - 1] || 'HyroxPlanner.html';
+  }
+
+  function buildHelpButtonHtml() {
+    return (
+      '<button type="button" id="btn-page-help" aria-expanded="false" aria-controls="page-help-modal" aria-label="Bu Sayfa Ne Yapar?" title="Bu Sayfa Ne Yapar?" ' +
+        'class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-dark-surface-container-high hover:bg-signal-yellow hover:text-on-signal-yellow border border-dark-outline-variant text-signal-yellow transition-colors focus:outline-none focus:ring-2 focus:ring-signal-yellow shrink-0">' +
+        '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>' +
+      '</button>'
+    );
+  }
+
+  function enhanceNav(currentFile, helpInfo) {
+    const nav = document.querySelector('header nav[aria-label="Ana Uygulama Menüsü"]');
+    if (nav) {
+      nav.innerHTML = NAV_ITEMS.map(function (item) {
+        const isActive = item.id === currentFile;
+        if (isActive) {
+          return (
+            '<a href="' + item.href + '" aria-current="page" class="inline-flex items-center gap-1.5 px-gutter-sm py-gutter-xs rounded font-label text-label-sm bg-signal-yellow text-on-signal-yellow ring-2 ring-signal-yellow/60 shadow-sm">' +
+              '<span class="w-1.5 h-1.5 rounded-full bg-on-signal-yellow" aria-hidden="true"></span>' +
+              '<span>' + item.label + '</span>' +
+            '</a>'
+          );
+        }
+        return (
+          '<a href="' + item.href + '" class="px-gutter-sm py-gutter-xs rounded font-label text-label-sm text-light-inverse-on-surface hover:bg-dark-surface-container-high transition-colors">' +
+            item.label +
+          '</a>'
+        );
+      }).join('');
+
+      if (!document.getElementById('wayfinding-breadcrumb-bar')) {
+        const bar = document.createElement('div');
+        bar.id = 'wayfinding-breadcrumb-bar';
+        bar.className = 'flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface';
+        bar.innerHTML =
+          '<div class="flex flex-wrap items-center gap-gutter-xs font-label text-label-sm">' +
+            '<span class="px-gutter-xs py-0.5 rounded-sm bg-wayfinding-green text-white uppercase tracking-wider text-[11px]">KONUM</span>' +
+            '<span class="text-dark-on-surface-variant">' + helpInfo.section + '</span>' +
+            '<span class="text-dark-outline" aria-hidden="true">›</span>' +
+            '<span class="text-signal-yellow font-semibold">' + helpInfo.title + '</span>' +
+          '</div>' +
+          buildHelpButtonHtml();
+        nav.insertAdjacentElement('afterend', bar);
+      }
+      return;
+    }
+
+    // Fallback for screens without the desktop top nav (mobile, TV, login, etc.)
+    if (document.getElementById('btn-page-help')) return;
+    const header = document.querySelector('header');
+    if (header) {
+      const container = header.querySelector('.flex.items-center.justify-between') || header.firstElementChild || header;
+      const wrap = document.createElement('div');
+      wrap.className = 'inline-flex items-center gap-2 shrink-0';
+      wrap.innerHTML = buildHelpButtonHtml();
+      container.appendChild(wrap);
+    } else {
+      const floatWrap = document.createElement('div');
+      floatWrap.className = 'fixed top-3 right-3 z-40';
+      floatWrap.innerHTML = buildHelpButtonHtml();
+      document.body.appendChild(floatWrap);
+    }
+  }
+
+  function createHelpModal(helpInfo) {
+    if (document.getElementById('page-help-modal')) return;
+
+    const modal = document.createElement('div');
+    modal.id = 'page-help-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'page-help-title');
+    modal.className = 'fixed inset-0 z-50 hidden items-center justify-center p-gutter-md bg-black/60 backdrop-blur-xs';
+
+    const actionsHtml = helpInfo.actions
+      .map(function (act) {
+        return '<li class="flex items-start gap-2"><span class="material-symbols-outlined text-[18px] text-wayfinding-green mt-0.5 shrink-0" aria-hidden="true">check_circle</span><span>' + act + '</span></li>';
+      })
+      .join('');
+
+    const linksHtml = (helpInfo.links || [])
+      .map(function (lnk) {
+        return '<a href="' + lnk.href + '" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-signal-yellow hover:text-on-signal-yellow font-label text-label-sm text-light-on-surface transition-colors">' + lnk.label + ' <span aria-hidden="true">→</span></a>';
+      })
+      .join('');
+
+    modal.innerHTML =
+      '<div class="w-full max-w-lg rounded-md border border-light-outline bg-light-surface-container-lowest text-light-on-surface shadow-xl overflow-hidden">' +
+        '<div class="bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">' +
+          '<div class="flex items-center gap-gutter-sm">' +
+            '<span class="material-symbols-outlined text-signal-yellow" aria-hidden="true">help</span>' +
+            '<div>' +
+              '<span class="block font-label text-label-sm text-dark-on-surface-variant">' + helpInfo.section + '</span>' +
+              '<h2 id="page-help-title" class="font-headline text-title-lg text-light-inverse-on-surface">' + helpInfo.title + '</h2>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" id="btn-close-page-help" aria-label="Yardımı Kapat" class="p-1 rounded hover:bg-dark-surface-container-high text-light-inverse-on-surface focus:outline-none focus:ring-2 focus:ring-signal-yellow">' +
+            '<span class="material-symbols-outlined" aria-hidden="true">close</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="p-gutter-lg flex flex-col gap-gutter-md">' +
+          '<div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant">' +
+            '<span class="block font-label text-label-sm text-light-on-surface-variant uppercase mb-1">Bu sayfa ne yapar?</span>' +
+            '<p class="font-body text-body-md text-light-on-surface">' + helpInfo.summary + '</p>' +
+          '</div>' +
+          '<div>' +
+            '<span class="block font-label text-label-sm text-light-on-surface-variant uppercase mb-2">Buradan neler yapabilirsin?</span>' +
+            '<ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface">' + actionsHtml + '</ul>' +
+          '</div>' +
+          (linksHtml
+            ? '<div class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-xs">' +
+                '<span class="font-label text-label-sm text-light-on-surface-variant">Hızlı Geçiş:</span>' +
+                '<div class="flex flex-wrap gap-gutter-xs">' + linksHtml + '</div>' +
+              '</div>'
+            : '') +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(modal);
+
+    const openBtn = document.getElementById('btn-page-help');
+    const closeBtn = document.getElementById('btn-close-page-help');
+
+    function openModal() {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (openBtn) {
+        openBtn.setAttribute('aria-expanded', 'false');
+        openBtn.focus();
+      }
+    }
+
+    if (openBtn) openBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+  }
+
+  function init() {
+    const currentFile = getCurrentFile();
+    const helpInfo = PAGE_HELP[currentFile] || {
+      section: 'HYROX Schiphol',
+      title: document.title.split('—')[0].trim(),
+      summary: 'Bu ekran HYROX antrenman ve yarış yönetimi akışının bir parçasıdır.',
+      actions: [
+        'Üst menüden diğer bölümlere geçiş yapabilirsin.',
+        'Sağ üstteki bildirim simgesinden antrenör mesajlarını kontrol edebilirsin.'
+      ],
+      links: [
+        { label: 'Planlayıcıya Dön', href: '../hyrox-planner/HyroxPlanner.html' }
+      ]
+    };
+    enhanceNav(currentFile, helpInfo);
+    createHelpModal(helpInfo);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
 </script>
   <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700;800&amp;family=Commissioner:wght@400;500;600&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
@@ -246,28 +831,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Main Content -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg">
 
-      <!-- TAB 1: SETUP -->
+      <!-- TAB 1: 4-STEP SETUP WIZARD -->
       <section id="panel-setup" role="tabpanel" class="tab-panel flex flex-col gap-gutter-lg">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBy36iM_nLVUs785tE_TFwZbfVlGjNfvK1jQAyIHZZ7UzCROQdDRWB9Fdv6EcMKDdsWVOXKyDmvTg7U-JMpqfsl54RtWf9se3sozgD_vCq5uXaQZsQ094lXAwYi3_-qraultGLLnxRUKUwYAr0LFIvhSylRVKprmLZ3LRIkNUp2lbltwEubsfWnFZhipqzfGkRTyH6y7z26WH7a8F9fBi-FZZUX16PU4_E0EvVVxOR9IZX33n6z1DGe3ZYg" alt="Sled Push İstasyonu" class="w-full h-32 object-cover rounded-md border border-light-outline-variant">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
-          <!-- Left: Athlete Inputs -->
-          <div class="lg:col-span-5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
-            <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
-              <div class="flex items-center gap-gutter-sm">
-                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-label text-label-sm" data-design-text-token="label-sm">01</span>
-                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Sporcu &amp; Program Girdileri</h2>
-              </div>
-              <button id="btn-reset-defaults" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change">
-                <span data-design-text-token="label-sm">Sıfırla</span>
-              </button>
+        <!-- Wizard Progress Stepper -->
+        <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-label text-label-sm">KURULUM SİHİRBAZI</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface mt-gutter-xs">4 Adımda Kişisel HYROX Planını Oluştur</h2>
             </div>
+            <button id="btn-reset-defaults" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change">
+              <span>Varsayılana Sıfırla</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-xs" role="tablist" aria-label="Kurulum Adımları">
+            <button type="button" data-wiz-step="1" class="wiz-step-btn px-gutter-md py-gutter-sm rounded bg-signal-yellow text-on-signal-yellow font-label text-label-sm text-left">1. Sporcu &amp; Kategori</button>
+            <button type="button" data-wiz-step="2" class="wiz-step-btn px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm text-left">2. Süre &amp; Hedef Tempo</button>
+            <button type="button" data-wiz-step="3" class="wiz-step-btn px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm text-left">3. Faz &amp; Gün Dağılımı</button>
+            <button type="button" data-wiz-step="4" class="wiz-step-btn px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm text-left">4. Özet &amp; Planı Başlat</button>
+          </div>
+        </div>
 
+        <!-- STEP 1: Athlete & Division -->
+        <div id="wiz-panel-1" class="wiz-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <div class="lg:col-span-7 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-headline-md text-light-on-surface">Adım 1 — Sporcu, Seviye &amp; Kategori</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant">İstasyon ağırlıkları ve yük çarpanı seçtiğin kategori ve seviyeye göre otomatik ayarlanır.</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
               <label class="flex flex-col gap-gutter-xs sm:col-span-2" data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text">
                 <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">İsim / Sporcu</span>
                 <input id="inp-name" type="text" value="Athlete" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-signal-yellow focus:outline-none">
               </label>
-
               <label class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Seviye</span>
                 <select id="inp-level" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-signal-yellow focus:outline-none">
@@ -276,7 +870,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <option value="Advanced">Advanced (1.00x)</option>
                 </select>
               </label>
-
               <label class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Cinsiyet / Division</span>
                 <select id="inp-division" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-signal-yellow focus:outline-none">
@@ -289,12 +882,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <option value="Mixed Doubles">Mixed Doubles</option>
                 </select>
               </label>
+            </div>
+            <div class="mt-auto pt-gutter-md flex justify-end">
+              <button type="button" data-wiz-goto="2" class="wiz-nav-btn px-gutter-lg py-gutter-sm rounded bg-signal-yellow text-on-signal-yellow font-label text-label-lg">Sonraki: Süre &amp; Tempo →</button>
+            </div>
+          </div>
+          <div class="lg:col-span-5 rounded-md border border-light-outline-variant overflow-hidden bg-dark-background flex flex-col justify-between">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6E9RJF8SsYz5euqRi66xm8AXas2xmHSMJxnjOgBlDSpvfOQetUXFbFERD0omiwCgZ2ss373Z2GfOOC5-kxitpAQKTnsukfw-rCU0xfpSl-kbn3-DBD9XGVQ8DeIf5o_YB7x8oXP_S4VR_Q4I6lwQOFRCCVuJ0yclVa87ccAQ2i7nsZGTrv2Tf7OyVbrDxtWijhVhP2S0ZtGB1Yw3hIlrr0vlJnKVS-Ccz_4IRjtZOfEk216itNgmX0erg" alt="Sled Push İstasyonu" class="w-full h-56 object-cover">
+            <div class="p-gutter-lg flex items-center justify-between">
+              <span class="font-label text-label-sm text-dark-on-surface-variant">SEVİYE YÜK ÇARPANI</span>
+              <span id="kpi-multiplier" class="font-mono text-mono-lg text-signal-yellow tabular-nums" data-design-text-token="mono-lg">0.65x</span>
+            </div>
+          </div>
+        </div>
 
+        <!-- STEP 2: Duration & Target Pace -->
+        <div id="wiz-panel-2" class="wiz-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <div class="lg:col-span-7 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-headline-md text-light-on-surface">Adım 2 — Süre, Haftalık Gün &amp; Eşik Tempo</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
               <label class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Toplam Hafta (4–16)</span>
                 <input id="inp-weeks" type="number" min="4" max="16" value="12" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-signal-yellow focus:outline-none">
               </label>
-
               <label class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Haftalık Antrenman Günü</span>
                 <select id="inp-days" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-signal-yellow focus:outline-none">
@@ -304,96 +914,99 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   <option value="6">6 Gün / Hafta</option>
                 </select>
               </label>
-
               <label class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Hedef Yarış Süresi (dk)</span>
                 <input id="inp-target-time" type="number" min="45" max="180" value="90" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-signal-yellow focus:outline-none">
               </label>
-
               <label class="flex flex-col gap-gutter-xs">
                 <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">5K / Eşik Koşu (dk/km)</span>
                 <input id="inp-pace" type="number" step="0.05" min="3.0" max="9.0" value="5.00" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-2 focus:ring-signal-yellow focus:outline-none">
               </label>
-
               <label class="flex flex-col gap-gutter-xs sm:col-span-2">
                 <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Başlangıç Tarihi</span>
                 <input id="inp-start-date" type="date" value="2026-12-14" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-2 focus:ring-signal-yellow focus:outline-none">
               </label>
             </div>
+            <div class="pt-gutter-md flex justify-between gap-gutter-sm">
+              <button type="button" data-wiz-goto="1" class="wiz-nav-btn px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm">← Önceki</button>
+              <button type="button" data-wiz-goto="3" class="wiz-nav-btn px-gutter-lg py-gutter-sm rounded bg-signal-yellow text-on-signal-yellow font-label text-label-lg">Sonraki: Faz &amp; Dağılım →</button>
+            </div>
           </div>
-
-          <!-- Right: Auto-Calculated Summary KPIs -->
-          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
-            <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
-              <div class="flex items-center gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
-                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-inverse-surface text-signal-yellow font-label text-label-sm" data-design-text-token="label-sm">02</span>
-                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Otomatik Program Özeti &amp; Hesaplamalar</h2>
+          <div class="lg:col-span-5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+            <h4 class="font-headline text-title-md text-light-on-surface">Otomatik Koşu Tempoların</h4>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low flex justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant">HEDEF YARIŞ KOŞU</span>
+                <span id="kpi-race-pace" class="font-mono text-mono-lg text-light-tertiary tabular-nums">5.85 dk/km</span>
               </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
-                <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col justify-between gap-gutter-xs">
-                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Tahmini Yarış Tarihi</span>
-                  <span id="kpi-race-date" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">07 Mar 2027</span>
-                </article>
-                <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col justify-between gap-gutter-xs">
-                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Toplam Planlanan Seans</span>
-                  <span id="kpi-total-sessions" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">48 Seans</span>
-                </article>
-                <article class="h-full rounded border border-light-outline-variant bg-signal-yellow p-gutter-md flex flex-col justify-between gap-gutter-xs">
-                  <span class="font-label text-label-sm text-on-signal-yellow uppercase" data-design-text-token="label-sm">Seviye Yük Çarpanı</span>
-                  <span id="kpi-multiplier" class="font-mono text-mono-lg text-on-signal-yellow tabular-nums" data-design-text-token="mono-lg">0.65x</span>
-                </article>
+              <div class="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low flex justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant">ZONE 2 KOŞU</span>
+                <span id="kpi-z2-pace" class="font-mono text-mono-lg text-wayfinding-green tabular-nums">5.75 dk/km</span>
               </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
-                <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col justify-between gap-gutter-xs">
-                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Hedef Yarış Koşu Ort.</span>
-                  <span id="kpi-race-pace" class="font-mono text-mono-lg text-light-tertiary tabular-nums" data-design-text-token="mono-lg">5.85 dk/km</span>
-                </article>
-                <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col justify-between gap-gutter-xs">
-                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Zone 2 Koşu Hedefi</span>
-                  <span id="kpi-z2-pace" class="font-mono text-mono-lg text-wayfinding-green tabular-nums" data-design-text-token="mono-lg">5.75 dk/km</span>
-                </article>
-                <article class="h-full rounded border border-light-outline-variant bg-light-surface-container-lowest p-gutter-md flex flex-col justify-between gap-gutter-xs">
-                  <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Compromised Run Hedefi</span>
-                  <span id="kpi-comp-pace" class="font-mono text-mono-lg text-wayfinding-amber tabular-nums" data-design-text-token="mono-lg">5.25 dk/km</span>
-                </article>
-              </div>
-
-              <!-- Phase Distribution Strip -->
-              <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
-                <div class="flex items-center justify-between">
-                  <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Faz Dağılımı (Otomatik Periyotlama)</span>
-                  <span id="kpi-phase-summary" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">4 Base • 4 Build • 4 Peak+Taper</span>
-                </div>
-                <div id="phase-bar" class="w-full h-4 rounded-sm overflow-hidden flex gap-gutter-xs"></div>
+              <div class="p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low flex justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant">COMPROMISED RUN</span>
+                <span id="kpi-comp-pace" class="font-mono text-mono-lg text-wayfinding-amber tabular-nums">5.25 dk/km</span>
               </div>
             </div>
+          </div>
+        </div>
 
-            <!-- Weekly Day Distribution Matrix -->
-            <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
-              <div class="flex items-center gap-gutter-sm">
-                <span class="px-gutter-sm py-gutter-xs rounded-sm bg-signal-yellow text-on-signal-yellow font-label text-label-sm" data-design-text-token="label-sm">03</span>
-                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Haftalık Gün Dağılım Matrisi</h2>
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                  <thead class="bg-light-inverse-surface text-light-inverse-on-surface">
-                    <tr>
-                      <th class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase">Gün</th>
-                      <th class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase">Pzt</th>
-                      <th class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase">Sal</th>
-                      <th class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase">Çar</th>
-                      <th class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase">Per</th>
-                      <th class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase">Cum</th>
-                      <th class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase">Cmt</th>
-                      <th class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase">Paz</th>
-                    </tr>
-                  </thead>
-                  <tbody id="matrix-body" class="divide-y divide-light-outline-variant font-body text-body-sm"></tbody>
-                </table>
-              </div>
+        <!-- STEP 3: Phase & Weekly Day Matrix -->
+        <div id="wiz-panel-3" class="wiz-panel hidden flex flex-col gap-gutter-lg">
+          <div class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-headline-md text-light-on-surface">Adım 3 — Otomatik Faz &amp; Haftalık Gün Dağılımı</h3>
+              <span id="kpi-phase-summary" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">4 Base • 4 Build • 4 Peak+Taper</span>
             </div>
+            <div id="phase-bar" class="w-full h-4 rounded-sm overflow-hidden flex gap-gutter-xs"></div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-inverse-surface text-light-inverse-on-surface">
+                  <tr>
+                    <th class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase">Gün</th>
+                    <th class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase">Pzt</th>
+                    <th class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase">Sal</th>
+                    <th class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase">Çar</th>
+                    <th class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase">Per</th>
+                    <th class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase">Cum</th>
+                    <th class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase">Cmt</th>
+                    <th class="px-gutter-sm py-gutter-sm font-label text-label-sm uppercase">Paz</th>
+                  </tr>
+                </thead>
+                <tbody id="matrix-body" class="divide-y divide-light-outline-variant font-body text-body-sm"></tbody>
+              </table>
+            </div>
+            <div class="pt-gutter-sm flex justify-between gap-gutter-sm">
+              <button type="button" data-wiz-goto="2" class="wiz-nav-btn px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm">← Önceki</button>
+              <button type="button" data-wiz-goto="4" class="wiz-nav-btn px-gutter-lg py-gutter-sm rounded bg-signal-yellow text-on-signal-yellow font-label text-label-lg">Sonraki: Özet &amp; Başlat →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: Final Summary & Launch -->
+        <div id="wiz-panel-4" class="wiz-panel hidden rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h3 class="font-headline text-headline-md text-light-on-surface">Adım 4 — Plan Özeti Hazır</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Tüm istasyon ağırlıkları, fazlar ve koşu tempoları hesaplandı.</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-wayfinding-green text-on-wayfinding-green font-label text-label-sm">HAZIR ✓</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <article class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Tahmini Yarış Tarihi</span>
+              <span id="kpi-race-date" class="font-mono text-mono-lg text-light-on-surface tabular-nums">07 Mar 2027</span>
+            </article>
+            <article class="rounded border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant uppercase">Toplam Planlanan Seans</span>
+              <span id="kpi-total-sessions" class="font-mono text-mono-lg text-light-on-surface tabular-nums">48 Seans</span>
+            </article>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <button type="button" data-wiz-goto="3" class="wiz-nav-btn px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm">← Önceki</button>
+            <button id="btn-finish-wizard" type="button" class="px-gutter-lg py-gutter-sm rounded bg-signal-yellow text-on-signal-yellow font-label text-label-lg">
+              Planı Oluştur ve 2. Haftalık Plana Geç →
+            </button>
           </div>
         </div>
       </section>
@@ -631,6 +1244,126 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
   </div>
 
+  <script>/**
+ * Schiphol HYROX — Shared Frontend API & WebSocket Client
+ * Auto-detects local development vs. Render/production hostnames
+ * with automatic localStorage fallback when offline.
+ */
+(function (global) {
+  var isLocal = !global.location || global.location.hostname === 'localhost' || global.location.hostname === '127.0.0.1' || global.location.protocol === 'file:';
+  var API_BASE = global.HYROX_API_BASE || (isLocal ? 'http://localhost:4000' : 'https://hyrox-backend.onrender.com');
+  var WS_BASE = API_BASE.replace(/^http/, 'ws');
+
+  var authToken = null;
+
+  async function request(path, options) {
+    try {
+      var headers = { 'Content-Type': 'application/json' };
+      if (authToken) headers['Authorization'] = 'Bearer ' + authToken;
+      var res = await fetch(API_BASE + path, Object.assign({
+        headers: headers,
+      }, options || {}));
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    } catch (err) {
+      return { offline: true, error: String(err) };
+    }
+  }
+
+  global.HyroxClient = {
+    apiBase: API_BASE,
+    setToken: function (token) {
+      authToken = token;
+    },
+    loginWithGoogle: async function (payload) {
+      var data = await request('/api/auth/google', { method: 'POST', body: JSON.stringify(payload) });
+      if (data && data.token) authToken = data.token;
+      return data;
+    },
+    selectRole: async function (userId, role) {
+      var data = await request('/api/auth/select-role', {
+        method: 'POST',
+        body: JSON.stringify({ userId: userId, role: role }),
+      });
+      if (data && data.token) authToken = data.token;
+      return data;
+    },
+    createGroup: function (payload) {
+      return request('/api/groups', { method: 'POST', body: JSON.stringify(payload) });
+    },
+    joinGroupByToken: function (token, athleteId) {
+      return request('/api/groups/join/' + token, { method: 'POST', body: JSON.stringify({ athleteId: athleteId }) });
+    },
+    generatePlan: function (payload) {
+      return request('/api/plans/generate', { method: 'POST', body: JSON.stringify(payload) });
+    },
+    predictRace: function (payload) {
+      return request('/api/analytics/predict-race', { method: 'POST', body: JSON.stringify(payload) });
+    },
+    submitQuickLog: function (assignmentId, payload) {
+      return request('/api/assignments/' + assignmentId + '/quick-log', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+    },
+    fetchNotifications: function (userId) {
+      return request('/api/notifications/' + userId, { method: 'GET' });
+    },
+    triggerSpotifyCue: function (liveClassId, blockIndex) {
+      return request('/api/spotify/play-cue', {
+        method: 'PUT',
+        body: JSON.stringify({ liveClassId: liveClassId, blockIndex: blockIndex }),
+      });
+    },
+    connectLiveClass: function (liveClassId, onMessage) {
+      try {
+        var ws = new WebSocket(WS_BASE + '/ws/live-class/' + liveClassId);
+        ws.onmessage = function (ev) {
+          if (onMessage) onMessage(JSON.parse(ev.data));
+        };
+        return ws;
+      } catch (e) {
+        return null;
+      }
+    },
+    fetchCoachFolders: function (coachId) {
+      return request('/api/coach/folders?coachId=' + encodeURIComponent(coachId), { method: 'GET' });
+    },
+    createCoachFolder: function (payload) {
+      return request('/api/coach/folders', { method: 'POST', body: JSON.stringify(payload) });
+    },
+    fetchCoachWorkouts: function (coachId, folderId) {
+      var q = 'coachId=' + encodeURIComponent(coachId) + (folderId ? '&folderId=' + encodeURIComponent(folderId) : '');
+      return request('/api/coach/workouts?' + q, { method: 'GET' });
+    },
+    saveCoachWorkout: function (payload) {
+      return request('/api/coach/workouts', { method: 'POST', body: JSON.stringify(payload) });
+    },
+    launchWorkoutToTv: function (workoutId) {
+      return request('/api/coach/workouts/' + workoutId + '/launch-tv', { method: 'PATCH', body: JSON.stringify({}) });
+    },
+    updateCoachBranding: function (payload) {
+      return request('/api/coach/branding', { method: 'PATCH', body: JSON.stringify(payload) });
+    },
+    get12WeekProgram: function (week) {
+      var q = week ? '?week=' + encodeURIComponent(week) : '';
+      return request('/api/v1/program/12-week' + q, { method: 'GET' });
+    },
+    resolveEquipmentSwap: function (missingEquipment) {
+      return request('/api/v1/program/equipment-swap', {
+        method: 'POST',
+        body: JSON.stringify({ missingEquipment: missingEquipment }),
+      });
+    },
+    completeZeroSensorWorkout: function (payload) {
+      return request('/api/v1/workouts/complete', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      });
+    },
+  };
+})(window);
+</script>
   <script>
     (function () {
       const DEFAULT_STATE = {
@@ -1181,6 +1914,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         switchTab('tv');
         renderAll();
       });
+
+      // 4-Step Setup Wizard Controller
+      function setWizardStep(step) {
+        document.querySelectorAll('.wiz-panel').forEach((p, idx) => {
+          p.classList.toggle('hidden', idx + 1 !== Number(step));
+        });
+        document.querySelectorAll('.wiz-step-btn').forEach(btn => {
+          const active = btn.dataset.wizStep === String(step);
+          btn.className = active
+            ? 'wiz-step-btn px-gutter-md py-gutter-sm rounded bg-signal-yellow text-on-signal-yellow font-label text-label-sm text-left'
+            : 'wiz-step-btn px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm text-left';
+        });
+      }
+      document.querySelectorAll('.wiz-step-btn').forEach(btn => {
+        btn.addEventListener('click', () => setWizardStep(btn.dataset.wizStep));
+      });
+      document.querySelectorAll('.wiz-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => setWizardStep(btn.dataset.wizGoto));
+      });
+      document.getElementById('btn-finish-wizard').addEventListener('click', async () => {
+        if (window.HyroxClient) {
+          const divMap = {
+            'Men Open': 'MEN_OPEN',
+            'Women Open': 'WOMEN_OPEN',
+            'Men Pro': 'MEN_PRO',
+            'Women Pro': 'WOMEN_PRO',
+            'Men Doubles': 'MEN_DOUBLES',
+            'Women Doubles': 'WOMEN_DOUBLES',
+            'Mixed Doubles': 'MIXED_DOUBLES'
+          };
+          await window.HyroxClient.generatePlan({
+            athleteId: '00000000-0000-0000-0000-000000000001',
+            level: (state.level || 'INTERMEDIATE').toUpperCase(),
+            division: divMap[state.division] || 'MEN_OPEN',
+            totalWeeks: Number(state.totalWeeks) || 12,
+            weeklyDays: Number(state.weeklyDays) || 4,
+            thresholdPaceMinKm: Number(state.thresholdPace) || 5.0,
+            startDate: state.startDate || '2026-12-14',
+            templateSource: 'SCHIPHOL_DYNAMIC'
+          });
+        }
+        switchTab('weekly');
+      });
+      setWizardStep(1);
 
       switchTab(state.activeTab);
       renderAll();

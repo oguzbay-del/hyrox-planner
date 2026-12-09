@@ -60,3 +60,14 @@
 2. **Performans & Analitik Döngüsü:** Manuel / Takvim Kaydı → Performans, Analitik & PR Profili (Yük Artışı & Tahmin) → Yarış Simülasyonu.
 3. **Ders Dışı Ödev & Geri Bildirim Döngüsü:** Yoklama / Şablon Atama → Öğrenci Bildirim Merkezi (Üst Zilden Erişim) → 15 Sn Hızlı Kayıt → Form Video Geri Bildirim → Antrenör Paneli.
 4. **N:N Bağlantı & Rol Akışı:** İlk Google Girişi (Sporcu / Antrenör Seçimi) → QR / WhatsApp / Arama ile Karşılıklı Davet → Çoklu Sınıf & Veri Paylaşımı (Gerekirse Admin'den Rol Değişikliği).
+
+---
+
+## 5. Centr-Modeli Sıfır Sensörlü UI Bileşenleri & Güncellenen Ekranlar
+
+| Ekran | Platform | Eklenen / Güncellenen Bileşenler |
+| :--- | :--- | :--- |
+| **Google ile Giriş & 60 Sn Kurulum** (`GirisEkrani.html`) | Masaüstü + Mobil | `OnboardingProgressBar` (4 adım), `GoalPresetSelector`, Haftalık Gün/5K Tempo, `EquipmentToggleGrid` (otomatik ikame önizlemeli), Ses/Ducking/Yansıtma tercihleri ve `PrimaryCtaDock`. |
+| **Haftalık Takvim / Daily Hub** (`HaftalikTakvim.html`) | Masaüstü + Mobil | `TodayWorkoutHeroCard` ("Bugün Ne Yapacağım?"), `QuickSwapTrigger` (eksik ekipman ikame çekmecesi), **HYROX Starter (12H)** ve **HYROX Accelerator (12H)** şablonları, **4./8./10. Hafta Kilometre Taşları**, `MobilityMiniTile` (10 dk) ve Beslenme/Hidrasyon kartları. |
+| **Antrenman Oynatıcısı** (`EgzersizZamanlayici.html` & `EgzersizZamanlayiciMobil.html`) | Masaüstü + Mobil | 7 durumlu Deterministik FSM + Drift-Free Monotonic Saat, `NextUpPreviewStrip`, `FormLoopPlayer` (6 sn teknik döngü), `AudioCueController` (Audio Ducking + T-10 / T-3,2,1), `AdvanceStepButton` (1.5 sn kilitli), `PAUSED` kontrol çubuğu ve **Antrenman Özeti & Kayıt** modalı (`SessionKpiRow`, `BlockBreakdownList`, `RpeSelectorScale`, `SaveAndReturnButton`). |
+| **Performans & İlerleme Analitiği** (`PerformansAnalitigi.html`) | Masaüstü | **4., 8. ve 10. Hafta Yarış Simülasyonu Kilometre Taşı** süre kıyaslama grafiği (Yarım HYROX vs Tam HYROX gelişim eğrisi). |

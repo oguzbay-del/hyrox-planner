@@ -15,10 +15,14 @@ The palette pairs Schiphol **Signal Yellow** (`#FFD100`) for high-visibility way
 colors:
   signal-yellow: "#FFD100"
   on-signal-yellow: "#1F1B10"
-  wayfinding-green: "#0E7A45"
+  wayfinding-green: "#286044"
   on-wayfinding-green: "#FFFFFF"
   wayfinding-amber: "#A15C07"
   on-wayfinding-amber: "#FFFFFF"
+  switch-off: "#666666"
+  switch-on: "#286044"
+  switch-thumb: "#FFFFFF"
+  switch-disabled: "#AAAAAA"
   light:
     primary: "#725C00"
     on-primary: "#FFFFFF"
@@ -205,7 +209,7 @@ rounded:
 
 ## Motion & Micro-interaction
 
-Mechanical, responsive feedback: tab switches and input recalculations update immediately (`100ms` `ease-out`), while modal/drawer transitions enter smoothly (`220ms`). No decorative looping animations.
+Mechanical, responsive feedback: tab switches and input recalculations update immediately (`100ms` `ease-out`), while modal/drawer transitions enter smoothly (`220ms`). No decorative looping animations. All transitions MUST respect `prefers-reduced-motion: reduce` (falling back to `0ms` / instant state changes), paired with optional in-app larger-text (`22px`), high-contrast, and reduced-motion accessibility toggles.
 
 ```yaml
 motion:
@@ -217,7 +221,18 @@ motion:
     duration: 220ms
     delay: 0ms
     timingFunction: cubic-bezier(0.2, 0, 0, 1)
+  reduced-motion:
+    duration: 0ms
+    delay: 0ms
+    timingFunction: linear
 ```
+
+## Accessibility, Focus & Switch Contract (Amsterdam Merge)
+
+- **Native Semantics:** Interactive switches MUST use a real `<input type="checkbox" role="switch">` immediately followed by its `<label>` (adjacent sibling selector). Never hide the input with `display: none` or replace it with a decorative `<div>`.
+- **Switch Geometry & Focus:** `50px` track width, `22px × 22px` circular thumb, `3px` border/track inset, `#666666` off / `#286044` on / `#AAAAAA` disabled, and `4px` focus `outline-offset`.
+- **Instant Binary Settings:** Accessibility and preference switches (Larger Text, High Contrast, Reduced Motion) apply immediately without requiring a "Save" button, and include a "Varsayılanları Geri Yükle" reset action.
+- **Asset & License Boundary:** Keep open-source component CSS contracts separate from proprietary or club-specific logos and fonts.
 
 ## Voice & Content Strategy
 
@@ -234,5 +249,6 @@ Component implementations live as individual HTML sticker sheet files in
 - **Button** → `@components/button.html` — `button-primary`, `button-icon`, `button-with-icon`
 - **Card** → `@components/card.html` — `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2`
 - **Input Field** → `@components/input-field.html` — `input-field-text`, `input-field-icon`
+- **Switch** → `@components/switch.html` — `ams-switch`, `ams-switch-disabled`
 - **Table** → `@components/table.html` — `table-standard`, `table-interactive`, `table-selectable`
 - **Tabs** → `@components/tabs.html` — `tabs-horizontal`, `tabs-with-icon`
